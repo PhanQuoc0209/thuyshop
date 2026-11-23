@@ -16,11 +16,11 @@ export default function HeroSection() {
         {/* Left Side: High-fashion Lifestyle Photo (Image 2) - Sharp crisp edges, NO rounded corners */}
         <div className="lg:col-span-7 relative w-full h-[400px] sm:h-[500px] lg:h-auto overflow-hidden bg-[#FAF7F2]">
           <img
-            src="/images/products/tui-26.jpg"
+            src="/images/products/tui-23.jpg"
             alt="Thúy Shop - Túi Xách Cao Cấp"
             className="w-full h-full object-cover object-center"
             onError={(e) => {
-              (e.target as HTMLImageElement).src = "/images/products/tui-v3-79.jpg";
+              (e.target as HTMLImageElement).src = "/images/products/tui-v3-70.jpg";
             }}
           />
 

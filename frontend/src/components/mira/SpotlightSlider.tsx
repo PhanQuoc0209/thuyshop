@@ -86,11 +86,11 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
           {/* Left Column: High-fashion Lifestyle Photo (Image 4) - Sharp corners */}
           <div className="lg:col-span-6 relative aspect-square sm:aspect-4/3 lg:aspect-auto lg:min-h-[500px] overflow-hidden bg-[#FAF7F2] border-b lg:border-b-0 lg:border-r border-[#EAE6E1]">
             <img
-              src="/images/products/tui-15.jpg"
+              src="/images/products/tui-23.jpg"
               alt="Sản phẩm nổi bật - Thúy Shop"
               className="w-full h-full object-cover object-center"
               onError={(e) => {
-                (e.target as HTMLImageElement).src = "/images/products/tui-v3-46.jpg";
+                (e.target as HTMLImageElement).src = "/images/products/tui-v3-70.jpg";
               }}
             />
           </div>
