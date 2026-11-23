@@ -264,28 +264,69 @@ app.post('/api/orders', (req, res) => {
   }
 });
 
-// Order Tracking API (Lookup by order_code OR phone number)
+// Order Tracking API (Lookup by order_code, phone number, or email)
 app.get('/api/orders/track', (req, res) => {
   try {
-    const { query } = req.query;
-    if (!query || !query.trim()) {
-      return res.status(400).json({ success: false, error: 'Vui lòng nhập Mã đơn hàng hoặc Số điện thoại để tra cứu.' });
+    const { query, orderCode, contact } = req.query;
+    const rawCode = (orderCode || '').trim();
+    const rawContact = (contact || '').trim();
+    const rawQuery = (query || '').trim();
+
+    if (!rawCode && !rawContact && !rawQuery) {
+      return res.status(400).json({ success: false, error: 'Vui lòng nhập Mã đơn hàng hoặc Số điện thoại/Email để tra cứu.' });
     }
 
-    const cleanQuery = query.trim().replace(/[\s.-]/g, '');
     let orders = [];
 
-    if (cleanQuery.toUpperCase().startsWith('THUY-') || cleanQuery.toUpperCase().startsWith('MIRA-')) {
-      const order = db.prepare('SELECT * FROM orders WHERE order_code = ?').get(cleanQuery.toUpperCase());
-      if (order) orders = [order];
+    // If both orderCode and contact provided
+    if (rawCode && rawContact) {
+      const cleanContact = rawContact.replace(/[\s.-]/g, '');
+      const cleanCode = rawCode.replace(/[\s.-]/g, '').toUpperCase();
+      orders = db.prepare(`
+        SELECT * FROM orders 
+        WHERE (order_code = ? OR order_code LIKE ? OR order_code = ?)
+          AND (customer_phone = ? OR customer_email = ? OR customer_phone LIKE ? OR customer_email LIKE ?)
+        ORDER BY id DESC
+      `).all(
+        cleanCode,
+        `%${cleanCode}%`,
+        `THUY-${cleanCode}`,
+        cleanContact,
+        rawContact,
+        `%${cleanContact}%`,
+        `%${rawContact}%`
+      );
     } else {
-      orders = db.prepare('SELECT * FROM orders WHERE customer_phone = ? OR order_code = ? ORDER BY id DESC').all(cleanQuery, query.trim().toUpperCase());
+      // Single field query (either orderCode, contact, or legacy query)
+      const q = rawCode || rawContact || rawQuery;
+      const cleanQ = q.replace(/[\s.-]/g, '');
+      const upperQ = q.toUpperCase();
+      
+      orders = db.prepare(`
+        SELECT * FROM orders 
+        WHERE order_code = ? 
+           OR order_code = ?
+           OR order_code LIKE ?
+           OR customer_phone = ? 
+           OR customer_email = ?
+           OR customer_phone LIKE ?
+           OR customer_email LIKE ?
+        ORDER BY id DESC
+      `).all(
+        upperQ,
+        `THUY-${cleanQ.toUpperCase()}`,
+        `%${cleanQ}%`,
+        cleanQ,
+        q,
+        `%${cleanQ}%`,
+        `%${q}%`
+      );
     }
 
     if (orders.length === 0) {
       return res.status(404).json({
         success: false,
-        error: `Không tìm thấy đơn hàng nào khớp với "${query}". Vui lòng kiểm tra lại mã đơn hàng hoặc số điện thoại.`
+        error: `Không tìm thấy đơn hàng nào khớp với thông tin đã nhập. Vui lòng kiểm tra lại mã đơn hàng hoặc số điện thoại/email.`
       });
     }
 

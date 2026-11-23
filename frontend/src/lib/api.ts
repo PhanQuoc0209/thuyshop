@@ -134,8 +134,17 @@ export async function createOrder(payload: {
   return data;
 }
 
-export async function trackOrder(query: string) {
-  const res = await fetch(`${API_BASE_URL}/orders/track?query=${encodeURIComponent(query)}`, {
+export async function trackOrder(orderCodeOrQuery: string, contact?: string) {
+  const params = new URLSearchParams();
+  if (contact !== undefined) {
+    if (orderCodeOrQuery) params.set("orderCode", orderCodeOrQuery);
+    if (contact) params.set("contact", contact);
+    params.set("query", orderCodeOrQuery || contact || "");
+  } else {
+    params.set("query", orderCodeOrQuery);
+  }
+
+  const res = await fetch(`${API_BASE_URL}/orders/track?${params.toString()}`, {
     cache: "no-store",
   });
   const data = await res.json();
