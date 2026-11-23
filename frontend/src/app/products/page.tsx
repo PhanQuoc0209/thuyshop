@@ -61,7 +61,7 @@ export default function ProductsPage() {
       {/* Page Title */}
       <div className="text-center max-w-2xl mx-auto mb-10">
         <span className="text-xs font-bold uppercase tracking-widest text-[#8E5B32] mb-1 block">
-          Mira Luxury Collection
+          Thúy Shop Luxury Collection
         </span>
         <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#3D230D]">
           Danh mục sản phẩm (27+ mẫu túi) ೀ

@@ -35,7 +35,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Load from localStorage on mount
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("mira_cart");
+      const saved = localStorage.getItem("thuy_shop_cart") || localStorage.getItem("mira_cart");
       if (saved) {
         setCart(JSON.parse(saved));
       }
@@ -48,7 +48,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Sync to localStorage
   useEffect(() => {
     if (mounted) {
-      localStorage.setItem("mira_cart", JSON.stringify(cart));
+      localStorage.setItem("thuy_shop_cart", JSON.stringify(cart));
     }
   }, [cart, mounted]);
 

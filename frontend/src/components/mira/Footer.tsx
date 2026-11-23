@@ -36,19 +36,21 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Col 1: Brand & Registration */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <span className="text-xl font-serif font-bold text-[#3D230D] tracking-widest">
-                MIRA.EMB
-              </span>
-            </div>
+            <Link href="/" className="inline-block">
+              <img
+                src="/images/logo.png"
+                alt="Thúy Shop - Túi Xách Cao Cấp"
+                className="h-12 w-auto object-contain"
+              />
+            </Link>
             <p className="text-xs text-[#6B5E57] leading-relaxed">
-              Thương hiệu quà tặng thủ công chuyên về cốp trang điểm, túi xách da và phụ kiện cá nhân hóa với công nghệ khắc laser và thêu vi tính tinh xảo.
+              Thương hiệu túi xách da cao cấp, cốp dạ hội sang trọng và phụ kiện thời trang tinh xảo, tôn vinh nét đẹp thanh lịch của phái đẹp.
             </p>
             <div className="text-xs text-[#786C64] space-y-1 pt-2">
-              <p className="font-semibold text-[#3D230D]">HỘ KINH DOANH MIRA EMB</p>
+              <p className="font-semibold text-[#3D230D]">HỘ KINH DOANH THÚY SHOP</p>
               <p>Mã số GPKD: 038204007349</p>
               <p>Cấp ngày 10/12/2025 tại UBND P. Tương Mai</p>
-              <p>Người đại diện: Nguyễn Đức An</p>
+              <p>Người đại diện: Nguyễn Thị Thúy</p>
             </div>
           </div>
 
@@ -81,7 +83,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#633917] flex-shrink-0" />
-                <span>contact@miraemb.com</span>
+                <span>contact@thuyshop.com</span>
               </div>
             </div>
           </div>
@@ -104,7 +106,7 @@ export default function Footer() {
               </li>
               <li>
                 <span className="hover:text-[#633917] transition cursor-pointer">
-                  • Chính sách mua hàng & Cá nhân hóa
+                  • Chính sách mua hàng & Bảo hành da
                 </span>
               </li>
               <li>
@@ -128,35 +130,29 @@ export default function Footer() {
           {/* Col 4: Follow Us & Trust Badge */}
           <div className="space-y-4">
             <h3 className="font-serif font-bold text-sm uppercase tracking-wider text-[#3D230D]">
-              Kết nối với Mira
+              Kết nối với Thúy Shop
             </h3>
             <p className="text-xs text-[#6B5E57]">
-              Cập nhật mẫu thêu mới nhất và video hậu trường mỗi ngày trên mạng xã hội:
+              Cập nhật mẫu túi xách da mới nhất và ưu đãi đặc quyền mỗi ngày trên mạng xã hội:
             </p>
             <div className="flex flex-col gap-2 text-xs font-medium text-[#633917]">
               <a
-                href="https://instagram.com/mira.emb"
-                target="_blank"
-                rel="noreferrer"
+                href="#"
                 className="hover:underline flex items-center gap-2"
               >
-                <span>📸 Instagram: @mira.emb</span>
+                <span>📸 Instagram: @thuyshop.tuixach</span>
               </a>
               <a
-                href="https://threads.net/@mira.emb"
-                target="_blank"
-                rel="noreferrer"
+                href="#"
                 className="hover:underline flex items-center gap-2"
               >
-                <span>🧵 Threads: @mira.emb</span>
+                <span>🧵 Threads: @thuyshop.vn</span>
               </a>
               <a
-                href="https://tiktok.com/@mira.emb"
-                target="_blank"
-                rel="noreferrer"
+                href="#"
                 className="hover:underline flex items-center gap-2"
               >
-                <span>🎵 TikTok: @mira.emb</span>
+                <span>🎵 TikTok: @thuyshop.tuixach</span>
               </a>
             </div>
 
@@ -172,9 +168,9 @@ export default function Footer() {
 
         {/* Bottom copyright */}
         <div className="mt-12 pt-8 border-t border-[#E8DFD5] flex flex-col sm:flex-row items-center justify-between text-xs text-[#786C64] gap-4">
-          <p>Copyright © 2025 Mira. All Rights Reserved.</p>
+          <p>Copyright © 2025 Thúy Shop. All Rights Reserved.</p>
           <p className="flex items-center gap-1">
-            Made with <Heart className="w-3.5 h-3.5 text-[#BE185D] fill-current" /> for lovers of personalized gifts.
+            Made with <Heart className="w-3.5 h-3.5 text-[#BE185D] fill-current" /> for luxury handbag lovers.
           </p>
         </div>
       </div>

@@ -153,7 +153,7 @@ export default function CheckoutPage() {
                   Thông tin thanh toán & Giao hàng
                 </h1>
                 <p className="text-xs text-[#786C64] mt-1">
-                  Mira bảo mật tuyệt đối thông tin khách hàng và liên hệ xác nhận trước khi làm thủ công.
+                  Thúy Shop bảo mật tuyệt đối thông tin khách hàng và liên hệ xác nhận trước khi giao hàng.
                 </p>
               </div>
               <div className="hidden sm:flex items-center gap-1 text-emerald-700 text-xs font-medium bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">

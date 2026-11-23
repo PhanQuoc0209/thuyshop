@@ -7,7 +7,7 @@ import { CheckCircle2, Package, Sparkles, ArrowRight, Home, Search, QrCode } fro
 
 function SuccessContent() {
   const searchParams = useSearchParams();
-  const orderCode = searchParams.get("code") || "MIRA-xxxxxx";
+  const orderCode = searchParams.get("code") || "THUY-xxxxxx";
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-16 text-center">
@@ -21,11 +21,11 @@ function SuccessContent() {
           Đặt hàng thành công ೀ
         </span>
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D230D] mt-2">
-          Cảm ơn bạn đã tin chọn Mira!
+          Cảm ơn bạn đã tin chọn Thúy Shop!
         </h1>
 
         <p className="mt-3 text-sm text-[#55473F] leading-relaxed">
-          Đơn hàng của bạn đã được ghi nhận vào hệ thống. Chuyên viên chăm sóc khách hàng của Mira sẽ liên hệ xác nhận nội dung khắc tên và tiến hành chế tác trong thời gian sớm nhất.
+          Đơn hàng của bạn đã được ghi nhận vào hệ thống. Chuyên viên chăm sóc khách hàng của Thúy Shop sẽ liên hệ xác nhận và tiến hành chuẩn bị đơn hàng trong thời gian sớm nhất.
         </p>
 
         {/* Order Code Card */}

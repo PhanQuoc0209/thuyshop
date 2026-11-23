@@ -65,7 +65,7 @@ export default function FeedbackSection() {
             Our feedbacks ೀ
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#6B5E57]">
-            Trải nghiệm thực tế từ các quý cô đã lựa chọn túi xách và cốp dạ hội của Mira.
+            Trải nghiệm thực tế từ các quý cô đã lựa chọn túi xách và cốp dạ hội của Thúy Shop.
           </p>
         </div>
 

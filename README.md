@@ -1,6 +1,6 @@
-# Mira Tuixach — Hệ Thống Web Bán Hàng Cốp Da & Túi Xách Thêu Tên Thủ Công
+# Thúy Shop — Hệ Thống Web Bán Hàng Túi Xách Da & Cốp Dạ Hội Cao Cấp
 
-Dự án được xây dựng và clone giao diện chuẩn từ [miraemb.com](https://miraemb.com/) (MIRA.EMB – Embroidery Giftshop), phát triển theo kiến trúc tách biệt **Frontend** và **Backend** hoàn chỉnh, tích hợp hệ thống lưu trữ và quản lý thông tin khách hàng, giỏ hàng, tùy biến khắc tên nghệ thuật và tra cứu đơn hàng thời gian thực.
+Dự án được xây dựng và clone giao diện sang trọng từ [miraemb.com](https://miraemb.com/) với nhận diện thương hiệu độc quyền **Thúy SHOP - TÚI XÁCH CAO CẤP**, phát triển theo kiến trúc tách biệt **Frontend** và **Backend** hoàn chỉnh, tích hợp hệ thống lưu trữ và quản lý thông tin khách hàng, giỏ hàng, tra cứu đơn hàng thời gian thực và quản trị admin.
 
 ---
 

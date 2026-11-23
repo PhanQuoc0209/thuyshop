@@ -67,7 +67,7 @@ function TrackingContent() {
           Theo dõi tiến độ đơn hàng ೀ
         </h1>
         <p className="mt-2 text-sm text-[#6B5E57]">
-          Nhập mã đơn hàng (VD: <span className="font-mono text-[#633917]">MIRA-882910</span>) hoặc Số điện thoại đặt hàng của bạn.
+          Nhập mã đơn hàng (VD: <span className="font-mono text-[#633917]">THUY-882910</span>) hoặc Số điện thoại đặt hàng của bạn.
         </p>
 
         {/* Search input form */}

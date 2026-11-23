@@ -21,10 +21,10 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "MIRA.EMB - Túi Makeup, Cốp Da & Phụ Kiện Thêu Tên ೀ",
-  description: "Cá nhân hóa món quà của bạn với dịch vụ thêu tên và khắc tên nghệ thuật trên cốp da cao cấp, túi dạ tweed tại Hà Nội.",
+  title: "Thúy Shop - Túi Xách Cao Cấp ೀ",
+  description: "Thúy Shop - Hệ thống phân phối túi xách da cao cấp, cốp dạ hội sang trọng, hoàn mỹ trong từng chi tiết.",
   icons: {
-    icon: "/images/mira/logo.svg",
+    icon: "/images/logo.png",
   },
 };
 

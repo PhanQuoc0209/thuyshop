@@ -191,7 +191,7 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
                   className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD5] bg-white text-sm text-[#3D230D] focus:outline-none focus:ring-2 focus:ring-[#633917]/30"
                 />
                 <p className="text-[11px] text-[#786C64]">
-                  💡 Nghệ nhân Mira sẽ đính kèm tag kim loại khắc laser hoặc thiệp viết tay theo yêu cầu.
+                  💡 Chuyên viên Thúy Shop sẽ đính kèm tag kim loại khắc laser hoặc thiệp viết tay theo yêu cầu.
                 </p>
               </div>
 

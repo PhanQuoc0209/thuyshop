@@ -16,7 +16,7 @@ app.use((req, res, next) => {
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', service: 'Mira Tuixach Backend API', time: new Date().toISOString() });
+  res.json({ status: 'ok', service: 'Thuy Shop Backend API', time: new Date().toISOString() });
 });
 
 // ================= PRODUCT APIS =================
@@ -133,7 +133,7 @@ app.post('/api/orders', (req, res) => {
       subtotal += total;
       return {
         productId: item.productId || item.id || null,
-        productName: item.productName || item.name || 'Sản phẩm Mira',
+        productName: item.productName || item.name || 'Sản phẩm Thúy Shop',
         variant: item.variant || 'Tiêu chuẩn',
         customText: item.customText || '',
         quantity: qty,
@@ -188,9 +188,9 @@ app.post('/api/orders', (req, res) => {
       customerId = createCust.lastInsertRowid;
     }
 
-    // 3. Generate unique order code (e.g. MIRA-123456)
+    // 3. Generate unique order code (e.g. THUY-123456)
     const randomCode = Math.floor(100000 + Math.random() * 900000);
-    const orderCode = `MIRA-${randomCode}`;
+    const orderCode = `THUY-${randomCode}`;
 
     // 4. Insert Order
     const insertOrder = db.prepare(`
@@ -275,7 +275,7 @@ app.get('/api/orders/track', (req, res) => {
     const cleanQuery = query.trim().replace(/[\s.-]/g, '');
     let orders = [];
 
-    if (cleanQuery.toUpperCase().startsWith('MIRA-')) {
+    if (cleanQuery.toUpperCase().startsWith('THUY-') || cleanQuery.toUpperCase().startsWith('MIRA-')) {
       const order = db.prepare('SELECT * FROM orders WHERE order_code = ?').get(cleanQuery.toUpperCase());
       if (order) orders = [order];
     } else {
@@ -449,7 +449,7 @@ app.get('/api/stats', (req, res) => {
 // Start Server
 app.listen(PORT, () => {
   console.log(`===============================================`);
-  console.log(`Mira Tuixach Backend Server running on port ${PORT}`);
+  console.log(`Thuy Shop Backend Server running on port ${PORT}`);
   console.log(`REST API available at: http://localhost:${PORT}/api`);
   console.log(`===============================================`);
 });

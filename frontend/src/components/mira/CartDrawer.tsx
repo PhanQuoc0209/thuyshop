@@ -73,7 +73,7 @@ export default function CartDrawer() {
                     Giỏ hàng đang trống
                   </h3>
                   <p className="text-xs text-[#786C64] mt-1">
-                    Hãy khám phá các mẫu cốp da thêu tên độc đáo của Mira nhé!
+                    Hãy khám phá các mẫu túi xách da cao cấp của Thúy Shop nhé!
                   </p>
                 </div>
                 <button

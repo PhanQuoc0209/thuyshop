@@ -28,7 +28,7 @@ export default function HeroSection() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#3D230D] leading-[1.15]">
-              MIRA LUXURY <br />
+              THÚY SHOP <br />
               <span className="text-[#633917] font-normal italic font-serif">
                 Túi Dạ Tiệc, Cốp Ngọc Trai & Hoa Đá Hoàng Gia ೀ
               </span>

@@ -32,22 +32,10 @@ export default function Navbar() {
             <div className="flex-shrink-0 flex items-center">
               <Link href="/" className="flex items-center gap-3 group">
                 <img
-                  src="/images/mira/logo.svg"
-                  alt="MIRA Embroidery Giftshop"
-                  className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
-                  onError={(e) => {
-                    // Fallback to text if svg fails
-                    (e.target as HTMLElement).style.display = "none";
-                  }}
+                  src="/images/logo.png"
+                  alt="Thúy Shop - Túi Xách Cao Cấp"
+                  className="h-12 md:h-14 w-auto object-contain transition-transform group-hover:scale-105"
                 />
-                <div className="flex flex-col">
-                  <span className="text-xl font-serif font-bold tracking-widest text-[#3D230D]">
-                    MIRA.EMB
-                  </span>
-                  <span className="text-[10px] tracking-wider text-[#8E5B32] uppercase">
-                    Embroidery Giftshop
-                  </span>
-                </div>
               </Link>
             </div>
 
@@ -126,10 +114,13 @@ export default function Navbar() {
           <div className="relative ml-auto w-4/5 max-w-sm h-full bg-[#FAF7F2] shadow-2xl p-6 flex flex-col justify-between z-10 border-l border-[#E8DFD5]">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-[#E8DFD5]">
-                <div className="flex flex-col">
-                  <span className="font-serif font-bold text-lg text-[#3D230D]">MIRA.EMB</span>
-                  <span className="text-[10px] text-[#8E5B32]">Embroidery Giftshop</span>
-                </div>
+                <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+                  <img
+                    src="/images/logo.png"
+                    alt="Thúy Shop - Túi Xách Cao Cấp"
+                    className="h-10 w-auto object-contain"
+                  />
+                </Link>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
