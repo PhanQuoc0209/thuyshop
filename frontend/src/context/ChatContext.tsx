@@ -44,6 +44,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   // Mark unread as 0 when opened
   useEffect(() => {
     if (isOpen) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setUnreadCount(0);
     }
   }, [isOpen]);

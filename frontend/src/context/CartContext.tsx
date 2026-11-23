@@ -37,6 +37,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       const saved = localStorage.getItem("thuy_shop_cart") || localStorage.getItem("mira_cart");
       if (saved) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setCart(JSON.parse(saved));
       }
     } catch {

@@ -1,3 +1,5 @@
+import { FALLBACK_PRODUCTS } from "./products-data";
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
 export interface Product {
@@ -17,6 +19,7 @@ export interface Product {
   in_stock: boolean;
   allow_embroidery: boolean;
   badge?: string;
+  variants?: string[];
 }
 
 export interface Customer {
@@ -73,25 +76,43 @@ export async function fetchProducts(params?: { category?: string; featured?: boo
     if (params?.search) query.set("search", params.search);
 
     const res = await fetch(`${API_BASE_URL}/products?${query.toString()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error("Failed to fetch products");
-    const json = await res.json();
-    return json.data || [];
+    if (res.ok) {
+      const json = await res.json();
+      if (json.data && json.data.length > 0) return json.data;
+    }
   } catch (err) {
-    console.error("API error fetching products:", err);
-    return [];
+    console.warn("Backend API unavailable, using fallback catalog:", err);
   }
+
+  // Filter fallback products
+  return FALLBACK_PRODUCTS.filter((p) => {
+    const matchCat =
+      !params?.category ||
+      params.category === "all" ||
+      p.category_slug === params.category ||
+      p.category.toLowerCase().includes(params.category.toLowerCase());
+    const matchFeatured = !params?.featured || p.is_featured;
+    const matchSearch =
+      !params?.search ||
+      p.name.toLowerCase().includes(params.search.toLowerCase()) ||
+      (p.short_description && p.short_description.toLowerCase().includes(params.search.toLowerCase()));
+    return matchCat && matchFeatured && matchSearch;
+  });
 }
 
 export async function fetchProductById(idOrSlug: string | number): Promise<Product | null> {
   try {
     const res = await fetch(`${API_BASE_URL}/products/${idOrSlug}`, { cache: "no-store" });
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json.data || null;
+    if (res.ok) {
+      const json = await res.json();
+      if (json.data) return json.data;
+    }
   } catch (err) {
-    console.error("API error fetching product:", err);
-    return null;
+    console.warn("Backend API unavailable, using fallback product lookup:", err);
   }
+
+  const idNum = Number(idOrSlug);
+  return FALLBACK_PRODUCTS.find((p) => (!isNaN(idNum) && p.id === idNum) || p.slug === String(idOrSlug)) || null;
 }
 
 export async function createOrder(payload: {

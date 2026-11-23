@@ -1,24 +1,66 @@
-# Node modules
+# Dependencies
 node_modules/
 */node_modules/
+.pnp
+.pnp.js
 
-# Next.js build
+# Next.js & Build outputs
 .next/
 */.next/
 out/
 */out/
+build/
+*/build/
+dist/
+*/dist/
 
-# Environment variables
+# TypeScript & Cache
+*.tsbuildinfo
+*/tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel/
+*/.vercel/
+
+# Environment variables (chặn tất cả .env trừ file mẫu .env.example)
 .env
+.env.*
 .env.local
-.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+backend/.env
+frontend/.env
+frontend/.env.local
+!.env.example
+!*/.env.example
 
-# Logs
+# Database files (chặn database SQLite chứa dữ liệu)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/data/*.db
+
+# Logs & Debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 *.log
 
+# IDE & Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
 # OS files
 .DS_Store
 Thumbs.db
+
+# Temp & extracted assets
+temp/
+extracted_images/

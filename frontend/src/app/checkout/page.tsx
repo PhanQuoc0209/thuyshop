@@ -100,9 +100,9 @@ export default function CheckoutPage() {
       } else {
         throw new Error(result.error || "Không thể tạo đơn hàng.");
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setErrorMsg(err.message || "Đã xảy ra lỗi khi tạo đơn hàng. Vui lòng thử lại.");
+      setErrorMsg(err instanceof Error ? err.message : "Đã xảy ra lỗi khi tạo đơn hàng. Vui lòng thử lại.");
     } finally {
       setSubmitting(false);
     }

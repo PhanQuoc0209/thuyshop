@@ -26,8 +26,8 @@ function TrackingContent() {
     try {
       const data = await trackOrder(query.trim());
       setOrders(data);
-    } catch (err: any) {
-      setErrorMsg(err.message || "Không tìm thấy đơn hàng.");
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : "Không tìm thấy đơn hàng.");
       setOrders([]);
     } finally {
       setLoading(false);
