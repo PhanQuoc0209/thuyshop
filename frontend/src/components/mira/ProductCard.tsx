@@ -2,9 +2,7 @@
 
 import React, { useState } from "react";
 import { Product, formatVND } from "@/lib/api";
-import { ShoppingBag, ChevronLeft, ChevronRight, Zap } from "lucide-react";
-import { useCart } from "@/context/CartContext";
-import { useRouter } from "next/navigation";
+import { ShoppingBag, ChevronLeft, ChevronRight, Zap, Eye } from "lucide-react";
 
 interface ProductCardProps {
   product: Product;
@@ -12,8 +10,6 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, onOpenDetail }: ProductCardProps) {
-  const { addToCart, setIsCartOpen } = useCart();
-  const router = useRouter();
   const [activeImgIndex, setActiveImgIndex] = useState(0);
 
   const images = product.images && product.images.length > 0 ? product.images : [product.primary_image];
@@ -31,30 +27,12 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
-    addToCart({
-      productId: product.id,
-      name: product.name,
-      price: product.price,
-      image: images[activeImgIndex] || product.primary_image,
-      variant: "Tiêu chuẩn",
-      customText: "",
-      quantity: 1,
-    });
-    setIsCartOpen(true);
+    onOpenDetail(product);
   };
 
   const handleBuyNow = (e: React.MouseEvent) => {
     e.stopPropagation();
-    addToCart({
-      productId: product.id,
-      name: product.name,
-      price: product.price,
-      image: images[activeImgIndex] || product.primary_image,
-      variant: "Tiêu chuẩn",
-      customText: "",
-      quantity: 1,
-    });
-    router.push("/checkout");
+    onOpenDetail(product);
   };
 
   const cleanName = product.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "");
@@ -98,6 +76,20 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
           onClick={() => onOpenDetail(product)}
           className="relative aspect-square sm:aspect-auto sm:h-[290px] overflow-hidden bg-white cursor-pointer group/right p-3 flex flex-col justify-between items-center"
         >
+          {/* Quick-view Eye Button (Mắt xem) */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenDetail(product);
+            }}
+            className="absolute top-3 right-3 z-10 w-8 h-8 bg-white/95 hover:bg-[#FAF8F5] text-[#4A3324] border border-[#EAE6E1] shadow-xs flex items-center justify-center cursor-pointer transition hover:scale-105"
+            title="Xem chi tiết & Chọn màu"
+            aria-label="Xem chi tiết & Chọn màu"
+          >
+            <Eye className="w-4 h-4 text-[#4A3324]" />
+          </button>
+
           <div className="relative w-full h-[240px] flex items-center justify-center">
             <img
               src={images[activeImgIndex] || secondImage}
@@ -176,12 +168,27 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
           </div>
         </div>
 
-        {/* Action Buttons: "Thêm vào giỏ hàng" and "Mua ngay" like Image 3 */}
-        <div className="mt-4 pt-3 border-t border-[#F0ECE7] grid grid-cols-2 gap-2">
+        {/* Action Buttons: "Mắt xem chi tiết", "Thêm vào giỏ" và "Mua ngay" */}
+        <div className="mt-4 pt-3 border-t border-[#F0ECE7] flex items-center gap-2">
+          {/* Quick View Eye Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenDetail(product);
+            }}
+            className="p-2.5 border border-[#EAE6E1] bg-[#FAF8F5] text-[#55473F] hover:bg-[#EAE6E1] hover:text-[#3D2B1F] transition flex items-center justify-center cursor-pointer shrink-0"
+            title="Xem chi tiết & Chọn màu"
+            aria-label="Xem chi tiết & Chọn màu"
+          >
+            <Eye className="w-4 h-4 text-[#4A3324]" />
+          </button>
+
           <button
             type="button"
             onClick={handleAddToCart}
-            className="py-2.5 px-2 border border-[#4A3324] text-[#4A3324] hover:bg-[#FAF7F2] font-sans text-[11px] uppercase tracking-wider font-medium transition flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 py-2.5 px-2 border border-[#4A3324] text-[#4A3324] hover:bg-[#FAF7F2] font-sans text-[11px] uppercase tracking-wider font-medium transition flex items-center justify-center gap-1.5 cursor-pointer"
+            title="Chọn màu & Thêm vào giỏ"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>Thêm giỏ</span>
@@ -190,7 +197,8 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
           <button
             type="button"
             onClick={handleBuyNow}
-            className="py-2.5 px-2 bg-[#4A3324] hover:bg-[#342419] text-white font-sans text-[11px] uppercase tracking-wider font-medium transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+            className="flex-1 py-2.5 px-2 bg-[#4A3324] hover:bg-[#342419] text-white font-sans text-[11px] uppercase tracking-wider font-medium transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+            title="Chọn màu & Mua ngay"
           >
             <Zap className="w-3.5 h-3.5" />
             <span>Mua ngay</span>

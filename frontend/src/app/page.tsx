@@ -14,7 +14,7 @@ export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [visibleCount, setVisibleCount] = useState(4);
+  const visibleCount = 4;
 
   useEffect(() => {
     async function loadData() {
@@ -67,25 +67,15 @@ export default function HomePage() {
               ))}
             </div>
 
-            {/* Load More Button matching Image 3 */}
-            <div className="mt-12 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
-              {visibleCount < sortedProducts.length ? (
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((prev) => Math.min(prev + 4, sortedProducts.length))}
-                  className="px-10 py-3 rounded-full border border-[#4A3324] text-[#4A3324] bg-white hover:bg-[#4A3324] hover:text-white transition-all duration-300 font-sans text-xs tracking-[0.2em] uppercase font-medium shadow-xs cursor-pointer"
-                >
-                  XEM THÊM
-                </button>
-              ) : (
-                <Link
-                  href="/products"
-                  className="px-10 py-3 rounded-full border border-[#4A3324] text-[#4A3324] bg-white hover:bg-[#4A3324] hover:text-white transition-all duration-300 font-sans text-xs tracking-[0.2em] uppercase font-medium shadow-xs cursor-pointer inline-flex items-center gap-2"
-                >
-                  <span>XEM TẤT CẢ ({sortedProducts.length} MẪU)</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              )}
+            {/* View More Button redirecting directly to Products Catalog (Image 5) */}
+            <div className="mt-12 text-center flex items-center justify-center">
+              <Link
+                href="/products"
+                className="px-12 py-3.5 rounded-full border border-[#4A3324] text-[#4A3324] bg-white hover:bg-[#4A3324] hover:text-white transition-all duration-300 font-sans text-xs tracking-[0.2em] uppercase font-medium shadow-xs cursor-pointer inline-flex items-center gap-2 group"
+              >
+                <span>XEM THÊM SẢN PHẨM</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              </Link>
             </div>
           </>
         )}

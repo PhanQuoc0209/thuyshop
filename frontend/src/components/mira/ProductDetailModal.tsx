@@ -24,9 +24,21 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
 
+  // Sync state whenever selected product changes
+  React.useEffect(() => {
+    if (product) {
+      const vars = product.variants && product.variants.length > 0 ? product.variants : DEFAULT_VARIANTS;
+      setSelectedVariant(vars[0]);
+      setSelectedImage(0);
+      setQuantity(1);
+      setCustomText("");
+    }
+  }, [product]);
+
   if (!product) return null;
 
   const images = product.images && product.images.length > 0 ? product.images : [product.primary_image];
+  const activeVariants = product.variants && product.variants.length > 0 ? product.variants : DEFAULT_VARIANTS;
 
   const handleAddToCart = (directCheckout = false) => {
     addToCart({
@@ -138,10 +150,10 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
               {/* Variant Selector */}
               <div>
                 <label className="block text-xs font-bold text-[#3D2B1F] uppercase tracking-wider mb-2">
-                  Tùy chọn phiên bản: <span className="text-[#5A3825]">{selectedVariant}</span>
+                  Tùy chọn phiên bản / Màu sắc: <span className="text-[#5A3825]">{selectedVariant}</span>
                 </label>
                 <div className="space-y-1.5">
-                  {DEFAULT_VARIANTS.map((v) => (
+                  {activeVariants.map((v) => (
                     <button
                       key={v}
                       type="button"
