@@ -11,11 +11,11 @@ import { Product, fetchProducts } from "@/lib/api";
 import { Sparkles, Layers } from "lucide-react";
 
 const CATEGORIES = [
-  { label: "Tất cả sản phẩm", slug: "all" },
-  { label: "Túi cốp da khắc tên", slug: "tui-cop-da" },
-  { label: "Túi dạ Tweed", slug: "tui-da-tweed" },
-  { label: "Túi lông nơ", slug: "tui-long" },
-  { label: "Khăn len thêu tên", slug: "khan-len" },
+  { label: "Tất cả sản phẩm (27+)", slug: "all" },
+  { label: "Túi Dạ Hội & Cốp Tiệc", slug: "tui-da-hoi" },
+  { label: "Túi Quả Trứng Độc Bản", slug: "tui-qua-trung" },
+  { label: "Túi Thiết Kế & Hoa Voan", slug: "tui-thiet-ke" },
+  { label: "Túi Xách Da Cao Cấp", slug: "tui-da-cao-cap" },
 ];
 
 export default function HomePage() {
@@ -57,13 +57,13 @@ export default function HomePage() {
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EFE8DE] text-[#633917] text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#BE185D]" />
-            <span>Catalog Bộ Sưu Tập</span>
+            <span>Bộ Sưu Tập Túi Xách & Cốp Dạ Hội</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#3D230D]">
-            Chọn thiết kế & Khắc tên riêng của bạn ೀ
+            Khám phá 27+ Mẫu Túi Cao Cấp & Độc Bản ೀ
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#6B5E57]">
-            Tất cả sản phẩm đều được làm thủ công tỉ mỉ, kiểm tra chất lượng nghiêm ngặt trước khi giao tới tay khách hàng.
+            Tất cả sản phẩm đều được chế tác thủ công với độ hoàn thiện tinh xảo, chụp ảnh sắc nét 100% không che khuất bất kỳ chi tiết quai, xích hay hạt đính.
           </p>
 
           {/* Category Filter Tabs */}
@@ -88,11 +88,11 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Product Cards Grid (2-Column Editorial layout matching miraemb.com) */}
+        {/* Product Cards Grid */}
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="h-96 bg-[#EFE8DE] rounded-2xl" />
+              <div key={i} className="h-96 bg-[#EFE8DE] rounded-3xl" />
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (

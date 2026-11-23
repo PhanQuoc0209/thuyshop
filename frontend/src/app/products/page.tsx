@@ -4,14 +4,14 @@ import React, { useState, useEffect } from "react";
 import { Product, fetchProducts } from "@/lib/api";
 import ProductCard from "@/components/mira/ProductCard";
 import ProductDetailModal from "@/components/mira/ProductDetailModal";
-import { Search, SlidersHorizontal, Sparkles } from "lucide-react";
+import { Search } from "lucide-react";
 
 const CATEGORIES = [
   { label: "Tất cả", slug: "all" },
-  { label: "Túi cốp da", slug: "tui-cop-da" },
-  { label: "Túi dạ Tweed", slug: "tui-da-tweed" },
-  { label: "Túi lông", slug: "tui-long" },
-  { label: "Khăn len", slug: "khan-len" },
+  { label: "Túi Dạ Hội & Cốp Tiệc", slug: "tui-da-hoi" },
+  { label: "Túi Quả Trứng Độc Bản", slug: "tui-qua-trung" },
+  { label: "Túi Thiết Kế & Hoa Voan", slug: "tui-thiet-ke" },
+  { label: "Túi Xách Da Cao Cấp", slug: "tui-da-cao-cap" },
 ];
 
 export default function ProductsPage() {
@@ -61,18 +61,18 @@ export default function ProductsPage() {
       {/* Page Title */}
       <div className="text-center max-w-2xl mx-auto mb-10">
         <span className="text-xs font-bold uppercase tracking-widest text-[#8E5B32] mb-1 block">
-          Mira Handmade Collection
+          Mira Luxury Collection
         </span>
         <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#3D230D]">
-          Danh mục sản phẩm ೀ
+          Danh mục sản phẩm (27+ mẫu túi) ೀ
         </h1>
         <p className="mt-2 text-sm text-[#6B5E57]">
-          Bộ sưu tập cốp trang điểm, túi xách dạ và phụ kiện thêu tên thủ công tinh tế.
+          Bộ sưu tập cốp dạ hội, túi hình quả trứng và túi xách da cao cấp với đầy đủ hình ảnh chi tiết.
         </p>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DFD5] shadow-xs mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl p-4 sm:p-5 border border-[#E8DFD5] shadow-xs mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Category Pills */}
         <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
           {CATEGORIES.map((cat) => (
@@ -98,7 +98,7 @@ export default function ProductsPage() {
             <Search className="w-4 h-4 text-[#8E5B32] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Tìm kiếm mẫu túi..."
+              placeholder="Tìm theo tên túi, chất liệu..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[#E8DFD5] bg-[#FAF7F2] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#633917]"
@@ -122,7 +122,7 @@ export default function ProductsPage() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="h-96 bg-[#EFE8DE] rounded-2xl" />
+            <div key={i} className="h-96 bg-[#EFE8DE] rounded-3xl" />
           ))}
         </div>
       ) : filtered.length === 0 ? (

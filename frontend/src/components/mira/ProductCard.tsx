@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Product, formatVND } from "@/lib/api";
-import { Sparkles, ShoppingBag, Eye, ChevronLeft, ChevronRight } from "lucide-react";
+import { Sparkles, ShoppingBag, ChevronLeft, ChevronRight } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 interface ProductCardProps {
@@ -33,36 +33,35 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
       name: product.name,
       price: product.price,
       image: product.primary_image,
-      variant: "Mặc định",
+      variant: "Tiêu chuẩn",
       customText: "",
       quantity: 1,
     });
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E8DFD5] shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
-      {/* Top Media Row (Dual Pane / Gallery Carousel) */}
-      <div className="relative aspect-square sm:aspect-[4/3] bg-[#F7F4F0] overflow-hidden">
-        {/* Main Image */}
+    <div className="bg-white rounded-3xl border border-[#E8DFD5] shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
+      {/* Media Container - object-contain with gentle background so NO PART OF THE BAG IS CUT OR HIDDEN */}
+      <div className="relative aspect-square bg-[#FAF7F2] p-4 flex items-center justify-center overflow-hidden">
         <img
           src={images[activeImgIndex]}
           alt={product.name}
-          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 cursor-pointer"
+          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 cursor-pointer drop-shadow-sm"
           onClick={() => onOpenDetail(product)}
           onError={(e) => {
-            (e.target as HTMLImageElement).src = "/images/mira/prod-mira-ig1.png";
+            (e.target as HTMLImageElement).src = "/images/products/tui-1.jpg";
           }}
         />
 
         {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10 pointer-events-none">
+        <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5 z-10 pointer-events-none">
           {product.badge && (
-            <span className="px-2.5 py-1 text-[11px] font-bold text-white bg-[#633917] rounded-full uppercase tracking-wider shadow-sm">
+            <span className="px-3 py-1 text-[11px] font-bold text-white bg-[#633917] rounded-full uppercase tracking-wider shadow-sm">
               {product.badge}
             </span>
           )}
           {product.collection && (
-            <span className="px-2.5 py-0.5 text-[10px] font-semibold text-[#633917] bg-[#FAF7F2]/90 backdrop-blur-xs rounded-full border border-[#E8DFD5]">
+            <span className="px-2.5 py-0.5 text-[10px] font-semibold text-[#633917] bg-white/90 backdrop-blur-xs rounded-full border border-[#E8DFD5] shadow-xs">
               {product.collection}
             </span>
           )}
@@ -74,14 +73,14 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
             <button
               type="button"
               onClick={handlePrevImg}
-              className="pointer-events-auto w-8 h-8 rounded-full bg-white/80 hover:bg-white text-[#3D230D] shadow-md flex items-center justify-center transition cursor-pointer"
+              className="pointer-events-auto w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#3D230D] shadow-md flex items-center justify-center transition cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={handleNextImg}
-              className="pointer-events-auto w-8 h-8 rounded-full bg-white/80 hover:bg-white text-[#3D230D] shadow-md flex items-center justify-center transition cursor-pointer"
+              className="pointer-events-auto w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#3D230D] shadow-md flex items-center justify-center transition cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -90,7 +89,7 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
 
         {/* Bullet Pagination Indicators */}
         {images.length > 1 && (
-          <div className="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 z-10">
+          <div className="absolute bottom-3 inset-x-0 flex items-center justify-center gap-1.5 z-10">
             {images.slice(0, 6).map((_, idx) => (
               <button
                 key={idx}
@@ -100,7 +99,7 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
                   setActiveImgIndex(idx);
                 }}
                 className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  activeImgIndex === idx ? "w-5 bg-[#633917]" : "w-1.5 bg-white/70"
+                  activeImgIndex === idx ? "w-5 bg-[#633917]" : "w-1.5 bg-[#D8CCC0]"
                 }`}
               />
             ))}
@@ -109,9 +108,9 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
       </div>
 
       {/* Content Body */}
-      <div className="p-5 flex flex-col flex-1 justify-between bg-white">
+      <div className="p-5 flex flex-col flex-1 justify-between bg-white border-t border-[#F4EFEA]">
         <div>
-          <div className="text-xs text-[#8E5B32] font-medium uppercase tracking-wider mb-1">
+          <div className="text-xs text-[#8E5B32] font-semibold uppercase tracking-wider mb-1">
             {product.category}
           </div>
           <h3
@@ -128,11 +127,11 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
         {/* Price & Action Row */}
         <div className="mt-4 pt-4 border-t border-[#E8DFD5] flex items-center justify-between">
           <div className="flex flex-col">
-            <span className="text-base font-bold text-[#633917]">
+            <span className="text-lg font-bold text-[#633917]">
               {formatVND(product.price)}
             </span>
             {product.regular_price > product.price && (
-              <span className="text-[11px] text-[#A89F91] line-through">
+              <span className="text-xs text-[#A89F91] line-through">
                 {formatVND(product.regular_price)}
               </span>
             )}
@@ -142,17 +141,17 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
             <button
               type="button"
               onClick={() => onOpenDetail(product)}
-              className="px-3.5 py-2 rounded-lg bg-[#FAF7F2] hover:bg-[#EFE8DE] border border-[#E8DFD5] text-[#3D230D] text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE8DE] border border-[#E8DFD5] text-[#3D230D] text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#BE185D]" />
-              <span>Khắc tên</span>
+              <span>Xem mẫu</span>
             </button>
 
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="p-2 rounded-lg bg-[#633917] hover:bg-[#502A0B] text-white transition shadow-sm cursor-pointer"
-              title="Thêm nhanh vào giỏ"
+              className="p-2.5 rounded-xl bg-[#633917] hover:bg-[#502A0B] text-white transition shadow-sm cursor-pointer"
+              title="Thêm vào giỏ"
             >
               <ShoppingBag className="w-4 h-4" />
             </button>

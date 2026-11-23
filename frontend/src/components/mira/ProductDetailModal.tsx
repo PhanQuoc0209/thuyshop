@@ -11,7 +11,7 @@ interface ProductDetailModalProps {
   onClose: () => void;
 }
 
-const DEFAULT_VARIANTS = ["Nâu Tây Classic", "Trắng Kem", "Hồng Nude Pastel", "Đen Huyền Bí"];
+const DEFAULT_VARIANTS = ["Phiên bản Tiêu Chuẩn", "Bản Cao Cấp Đính Kèm Quai Ngọc", "Bản Giới Hạn Tặng Kèm Hộp"];
 
 export default function ProductDetailModal({ product, onClose }: ProductDetailModalProps) {
   const router = useRouter();
@@ -50,7 +50,7 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
     <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-6 md:p-8 animate-in fade-in">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 
@@ -66,22 +66,22 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto">
-          {/* Left Media Column */}
+          {/* Left Media Column - object-contain with gentle background */}
           <div className="md:col-span-6 p-6 bg-[#FAF7F2] flex flex-col justify-between border-r border-[#E8DFD5]">
             {/* Main Image with Personalized Text Preview Overlay */}
-            <div className="relative aspect-square rounded-2xl overflow-hidden bg-white shadow-inner border border-[#E8DFD5]">
+            <div className="relative aspect-square rounded-2xl overflow-hidden bg-white shadow-inner border border-[#E8DFD5] p-3 flex items-center justify-center">
               <img
                 src={images[selectedImage]}
                 alt={product.name}
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-contain drop-shadow-sm"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/images/mira/prod-mira-ig1.png";
+                  (e.target as HTMLImageElement).src = "/images/products/tui-1.jpg";
                 }}
               />
 
-              {/* Live Embroidery / Engraving Preview Tag */}
+              {/* Live Tag */}
               {customText.trim() && (
-                <div className="absolute bottom-6 inset-x-6 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl border border-[#BE185D]/30 shadow-lg flex items-center justify-between animate-in zoom-in-95">
+                <div className="absolute bottom-4 inset-x-4 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-xl border border-[#BE185D]/30 shadow-lg flex items-center justify-between animate-in zoom-in-95">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-[#BE185D]" />
                     <span className="text-xs text-[#6B5E57] font-medium">Khắc chữ:</span>
@@ -98,17 +98,17 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
 
             {/* Gallery Thumbnails */}
             {images.length > 1 && (
-              <div className="flex items-center gap-2 mt-4 overflow-x-auto pb-2">
+              <div className="flex items-center gap-2.5 mt-4 overflow-x-auto pb-2">
                 {images.map((img, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setSelectedImage(idx)}
-                    className={`relative w-16 h-16 rounded-xl overflow-hidden border-2 flex-shrink-0 transition cursor-pointer ${
+                    className={`relative w-16 h-16 rounded-xl overflow-hidden border-2 flex-shrink-0 transition cursor-pointer p-1 bg-white ${
                       selectedImage === idx ? "border-[#633917] ring-2 ring-[#633917]/20" : "border-transparent opacity-70 hover:opacity-100"
                     }`}
                   >
-                    <img src={img} alt="thumb" className="w-full h-full object-cover" />
+                    <img src={img} alt="thumb" className="w-full h-full object-contain" />
                   </button>
                 ))}
               </div>
@@ -118,11 +118,11 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
             <div className="mt-4 pt-4 border-t border-[#E8DFD5] flex items-center justify-around text-[11px] text-[#6B5E57]">
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#633917]" />
-                <span>Bảo hành khóa 12 tháng</span>
+                <span>Bảo hành khóa & hạt 12 tháng</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Truck className="w-4 h-4 text-[#633917]" />
-                <span>Giao toàn quốc 2-4 ngày</span>
+                <span>Đóng gói hộp quà cao cấp</span>
               </div>
             </div>
           </div>
@@ -149,18 +149,18 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
                 </div>
               </div>
 
-              {/* Colorway / Variant Selector */}
+              {/* Variant Selector */}
               <div>
                 <label className="block text-xs font-bold text-[#3D230D] uppercase tracking-wider mb-2">
-                  Màu sắc / Phiên bản: <span className="text-[#633917]">{selectedVariant}</span>
+                  Tùy chọn phiên bản: <span className="text-[#633917]">{selectedVariant}</span>
                 </label>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="space-y-2">
                   {DEFAULT_VARIANTS.map((v) => (
                     <button
                       key={v}
                       type="button"
                       onClick={() => setSelectedVariant(v)}
-                      className={`px-3 py-2 text-xs rounded-xl border text-left font-medium transition flex items-center justify-between cursor-pointer ${
+                      className={`w-full px-3.5 py-2.5 text-xs rounded-xl border text-left font-medium transition flex items-center justify-between cursor-pointer ${
                         selectedVariant === v
                           ? "border-[#633917] bg-[#633917]/5 text-[#633917] font-semibold"
                           : "border-[#E8DFD5] text-[#55473F] hover:bg-[#FAF7F2]"
@@ -173,12 +173,12 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
                 </div>
               </div>
 
-              {/* Custom Embroidery / Engraving Input */}
+              {/* Custom Tag Input */}
               <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD5] space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="flex items-center gap-1.5 text-xs font-bold text-[#3D230D] uppercase tracking-wider">
                     <Sparkles className="w-4 h-4 text-[#BE185D]" />
-                    <span>Nội dung khắc tên / thêu tên</span>
+                    <span>Yêu cầu khắc tên / Tag quà tặng</span>
                   </label>
                   <span className="text-[11px] font-semibold text-[#BE185D]">Miễn phí</span>
                 </div>
@@ -187,11 +187,11 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
                   maxLength={30}
                   value={customText}
                   onChange={(e) => setCustomText(e.target.value)}
-                  placeholder="VD: Thu Trang ೀ, Hải Yến 1998, ..."
+                  placeholder="VD: Thu Trang ೀ, Ngọc Mai 1998, ..."
                   className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD5] bg-white text-sm text-[#3D230D] focus:outline-none focus:ring-2 focus:ring-[#633917]/30"
                 />
                 <p className="text-[11px] text-[#786C64]">
-                  💡 Nghệ nhân Mira sẽ thêu hoặc khắc laser theo phông chữ nghệ thuật Citadel Script sang trọng.
+                  💡 Nghệ nhân Mira sẽ đính kèm tag kim loại khắc laser hoặc thiệp viết tay theo yêu cầu.
                 </p>
               </div>
 
@@ -230,7 +230,7 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
                 className="flex-1 py-3.5 px-4 rounded-xl border-2 border-[#633917] text-[#633917] hover:bg-[#633917]/5 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span>Thêm vào giỏ hàng</span>
+                <span>Thêm vào giỏ</span>
               </button>
 
               <button

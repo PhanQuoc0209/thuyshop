@@ -18,36 +18,36 @@ const FEEDBACKS: FeedbackItem[] = [
     id: 1,
     name: "Thu Trang",
     location: "TP. Hồ Chí Minh",
-    product: "Leather Vanity Case size M",
-    comment: "Cốp da nhận về đẹp xuất sắc, chất da dày dặn mịn màng mà không hề có mùi keo. Chữ khắc tên sắc nét, font Citadel Script cưng xỉu luôn ạ! Đóng gói hộp nơ chỉn chu như hàng hiệu.",
-    image: "/images/mira/gallery-11.png",
+    product: "Túi 1 – Clutch Đính Ngọc Trai",
+    comment: "Nhận túi cầm trên tay choáng ngợp vì độ lấp lánh và tinh xảo của từng hạt ngọc. Đeo đi đám cưới bạn thân ai cũng hỏi mua ở đâu. Shop đóng hộp cực kỳ sang trọng!",
+    image: "/images/products/tui-1.jpg",
     stars: 5,
   },
   {
     id: 2,
-    name: "Khánh Linh",
+    name: "Thùy Dương",
     location: "Hà Nội",
-    product: "Bowtie Fluffy Pouch",
-    comment: "Túi lông nơ xinh dã man, mềm mịn sờ thích mê. Mình đặt thêu tên bạn thân làm quà sinh nhật, bạn ấy mở quà khen nức nở. Shop tư vấn siêu nhiệt tình và làm nhanh hơn dự kiến nữa.",
-    image: "/images/mira/gallery-10.png",
+    product: "Túi 8 – Cốp Hoa Đá Mạ Vàng",
+    comment: "Túi nặng tay, khung mạ vàng 18K sáng bóng không một vết xước. Từng viên đá pha lê lấp lánh như kim cương thật. Xứng đáng từng đồng tiền bát gạo!",
+    image: "/images/products/tui-9.jpg",
     stars: 5,
   },
   {
     id: 3,
     name: "Phương Thảo",
     location: "Đà Nẵng",
-    product: "Túi dạ Tweed – Pouch",
-    comment: "Dạ tweed dệt ánh kim tuyến lấp lánh sang chảnh lắm. Đường kim mũi chỉ đều tăm tắp, khóa kéo trơn tru. Thêu tên ở góc tinh tế cực kỳ. Sẽ ủng hộ shop nhiều nhiều!",
-    image: "/images/mira/gallery-18.png",
+    product: "Túi 10 – Hoa Hồng Voan 3D",
+    comment: "Các cánh hoa hồng voan xếp tầng cực bồng bềnh và mềm mại. Quai xách uốn hoa văn quý phái, đựng vừa son phấn và điện thoại. Rất ưng ý!",
+    image: "/images/products/tui-11.jpg",
     stars: 5,
   },
   {
     id: 4,
-    name: "Ngọc Anh",
+    name: "Ngọc Mai",
     location: "Hải Phòng",
-    product: "Leather Vanity Case size Large",
-    comment: "Cốp 2 tầng siêu to đựng được cả bàn trang điểm của mình mang đi du lịch. Khắc tên laser rất sắc sảo, gương soi sáng rõ. Rất đáng đồng tiền bát gạo!",
-    image: "/images/mira/gallery-20.png",
+    product: "Túi 25 – Da Thêu Hoa Sen",
+    comment: "Họa tiết hoa sen thêu thủ công sắc sảo đến từng đường kim mũi chỉ. Chất da thật sờ mịn mướt, form cứng cáp mang đi làm hay đi tiệc đều sang.",
+    image: "/images/products/tui-38.jpg",
     stars: 5,
   },
 ];
@@ -65,7 +65,7 @@ export default function FeedbackSection() {
             Our feedbacks ೀ
           </h2>
           <p className="mt-2 text-sm sm:text-base text-[#6B5E57]">
-            Hơn 10.000+ chiếc cốp và túi xách đã được Mira thêu khắc và gửi gắm yêu thương khắp cả nước.
+            Trải nghiệm thực tế từ các quý cô đã lựa chọn túi xách và cốp dạ hội của Mira.
           </p>
         </div>
 
@@ -74,21 +74,18 @@ export default function FeedbackSection() {
           {FEEDBACKS.map((fb) => (
             <div
               key={fb.id}
-              className="bg-[#FAF7F2] rounded-2xl border border-[#E8DFD5] p-5 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group"
+              className="bg-[#FAF7F2] rounded-3xl border border-[#E8DFD5] p-5 flex flex-col justify-between hover:shadow-lg transition-all duration-300 group"
             >
               <div>
-                {/* Photo */}
-                <div className="relative aspect-square rounded-xl overflow-hidden bg-white mb-4 border border-[#E8DFD5]">
+                {/* Photo - object-contain with gentle bg so no bag is cut */}
+                <div className="relative aspect-square rounded-2xl overflow-hidden bg-white mb-4 border border-[#E8DFD5] p-3 flex items-center justify-center">
                   <img
                     src={fb.image}
                     alt={fb.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = "/images/mira/prod-mira-ig1.png";
-                    }}
+                    className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded-full text-[10px] font-bold text-[#633917]">
-                    Ảnh thật 100%
+                  <div className="absolute top-2 right-2 bg-[#633917] text-white px-2 py-0.5 rounded-full text-[10px] font-bold">
+                    Ảnh thật
                   </div>
                 </div>
 
@@ -111,7 +108,7 @@ export default function FeedbackSection() {
                   <h4 className="text-xs font-bold text-[#3D230D]">{fb.name}</h4>
                   <span className="text-[10px] text-[#8E5B32]">{fb.location}</span>
                 </div>
-                <span className="text-[10px] font-medium text-[#786C64] bg-white px-2 py-0.5 rounded-md border border-[#E8DFD5]">
+                <span className="text-[10px] font-semibold text-[#633917] bg-white px-2 py-0.5 rounded-md border border-[#E8DFD5]">
                   {fb.product}
                 </span>
               </div>

@@ -24,18 +24,18 @@ export default function HeroSection() {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFE8DE] text-[#633917] text-xs font-semibold tracking-wide uppercase">
               <Sparkles className="w-4 h-4 text-[#BE185D]" />
-              <span>Personalized Handbag & Vanity Giftshop</span>
+              <span>Luxury Evening Clutch & Handbag Collection</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#3D230D] leading-[1.15]">
-              MIRA.EMB <br />
+              MIRA LUXURY <br />
               <span className="text-[#633917] font-normal italic font-serif">
-                Túi Makeup & Cốp Da Thêu Tên ೀ
+                Túi Dạ Tiệc, Cốp Ngọc Trai & Hoa Đá Hoàng Gia ೀ
               </span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#55473F] leading-relaxed max-w-xl">
-              Nâng tầm món quà của bạn với dịch vụ khắc tên laser và thêu chữ thủ công tinh xảo trên cốp da cao cấp, túi dạ tweed và phụ kiện cá nhân hóa.
+              Bộ sưu tập túi xách dạ hội thủ công cao cấp đính ngọc trai, pha lê lộng lẫy và cốp trứng mạ vàng tráng gương sang trọng cho các sự kiện thượng lưu.
             </p>
 
             {/* CTAs */}
@@ -45,7 +45,7 @@ export default function HeroSection() {
                 onClick={scrollToProducts}
                 className="px-7 py-3.5 rounded-full bg-[#633917] hover:bg-[#502A0B] text-white font-medium text-sm tracking-wide shadow-md hover:shadow-lg transition flex items-center gap-2 group cursor-pointer"
               >
-                <span>BẮT ĐẦU THIẾT KẾ</span>
+                <span>XEM BỘ SƯU TẬP TÚI</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
 
@@ -53,7 +53,7 @@ export default function HeroSection() {
                 href="/products"
                 className="px-6 py-3.5 rounded-full bg-white hover:bg-[#EFE8DE] border border-[#E8DFD5] text-[#3D230D] font-medium text-sm transition"
               >
-                Khám phá bộ sưu tập
+                Tất cả 27+ mẫu túi cao cấp
               </Link>
             </div>
 
@@ -61,15 +61,15 @@ export default function HeroSection() {
             <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#E8DFD5]">
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="w-5 h-5 text-[#633917] flex-shrink-0" />
-                <span className="text-xs text-[#55473F] font-medium">Chất liệu da & dạ cao cấp</span>
+                <span className="text-xs text-[#55473F] font-medium">Đính đá pha lê & ngọc trai 100%</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <HeartHandshake className="w-5 h-5 text-[#BE185D] flex-shrink-0" />
-                <span className="text-xs text-[#55473F] font-medium">Thêu & khắc tên theo yêu cầu</span>
+                <span className="text-xs text-[#55473F] font-medium">Chế tác thủ công tinh xảo</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Package className="w-5 h-5 text-[#633917] flex-shrink-0" />
-                <span className="text-xs text-[#55473F] font-medium">Hộp quà & nơ sang trọng</span>
+                <span className="text-xs text-[#55473F] font-medium">Hộp quà & thiệp chúc sang trọng</span>
               </div>
             </div>
           </div>
@@ -78,38 +78,37 @@ export default function HeroSection() {
           <div className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               {/* Main Lifestyle Photo Frame */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-[#EFE8DE]">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-square bg-[#FAF7F2] p-4 flex items-center justify-center">
                 <img
-                  src="/images/mira/1-scaled.webp"
-                  alt="Mira Vanity Case Showcase"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  src="/images/products/tui-9.jpg"
+                  alt="Túi 8 Cốp dạ hội hoa đá pha lê mạ vàng"
+                  className="w-full h-full object-contain drop-shadow-md transition-transform duration-700 hover:scale-105"
                   onError={(e) => {
-                    // Fallback to prod-mira-ig1
-                    (e.target as HTMLImageElement).src = "/images/mira/prod-mira-ig1.png";
+                    (e.target as HTMLImageElement).src = "/images/products/tui-1.jpg";
                   }}
                 />
 
                 {/* Floating Tag */}
-                <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-3.5 rounded-xl border border-[#E8DFD5] shadow-lg flex items-center justify-between">
+                <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-[#E8DFD5] shadow-lg flex items-center justify-between">
                   <div>
                     <p className="text-[11px] font-semibold text-[#8E5B32] uppercase tracking-wider">
-                      Signature Collection
+                      Tuyệt Phẩm Dạ Hội
                     </p>
                     <p className="text-sm font-bold text-[#3D230D]">
-                      Leather Vanity Case size M
+                      Túi 8 – Cốp Hoa Đá Mạ Vàng
                     </p>
                   </div>
-                  <span className="text-xs font-bold text-[#BE185D] px-2.5 py-1 bg-[#BE185D]/10 rounded-full">
-                    680.000₫
+                  <span className="text-xs font-bold text-[#633917] px-3 py-1 bg-[#633917]/10 rounded-full">
+                    12.400.000₫
                   </span>
                 </div>
               </div>
 
               {/* Floating Badge */}
-              <div className="absolute -top-4 -right-4 bg-[#633917] text-white p-3 rounded-full shadow-lg border-2 border-white flex flex-col items-center justify-center w-20 h-20 text-center animate-bounce duration-1000">
-                <span className="text-[10px] uppercase font-bold tracking-tighter">Cá nhân</span>
-                <span className="text-xs font-serif font-black">Khắc tên</span>
-                <span className="text-[9px]">1:1</span>
+              <div className="absolute -top-3 -right-3 bg-[#633917] text-white p-3 rounded-full shadow-lg border-2 border-white flex flex-col items-center justify-center w-20 h-20 text-center">
+                <span className="text-[10px] uppercase font-bold tracking-tighter">Bản Giới Hạn</span>
+                <span className="text-xs font-serif font-black">Luxury</span>
+                <span className="text-[9px]">Gala</span>
               </div>
             </div>
           </div>

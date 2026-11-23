@@ -36,7 +36,7 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#633917] text-xs font-semibold uppercase tracking-wider mb-2 border border-[#E8DFD5]">
               <Sparkles className="w-3.5 h-3.5 text-[#BE185D]" />
-              <span>Bộ sưu tập tuyển chọn</span>
+              <span>Tiêu Điểm Dạ Hội</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#3D230D]">
               Sản phẩm nổi bật ೀ
@@ -54,7 +54,7 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
               <ChevronLeft className="w-5 h-5" />
             </button>
             <span className="text-xs font-bold text-[#633917]">
-              0{currentIndex + 1} / 0{items.length}
+              0{currentIndex + 1} / {items.length < 10 ? `0${items.length}` : items.length}
             </span>
             <button
               type="button"
@@ -67,19 +67,19 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
           </div>
         </div>
 
-        {/* Featured Card Showcase */}
+        {/* Featured Card Showcase - object-contain so bag is not cut */}
         <div className="bg-white rounded-3xl border border-[#E8DFD5] p-6 sm:p-8 md:p-10 shadow-lg grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-5 relative aspect-square rounded-2xl overflow-hidden bg-[#FAF7F2] border border-[#E8DFD5]">
+          <div className="md:col-span-5 relative aspect-square rounded-2xl overflow-hidden bg-[#FAF7F2] border border-[#E8DFD5] p-4 flex items-center justify-center">
             <img
               src={current.primary_image}
               alt={current.name}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain drop-shadow-md"
               onError={(e) => {
-                (e.target as HTMLImageElement).src = "/images/mira/prod-mira-ig1.png";
+                (e.target as HTMLImageElement).src = "/images/products/tui-1.jpg";
               }}
             />
             {current.badge && (
-              <span className="absolute top-4 left-4 bg-[#633917] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              <span className="absolute top-4 left-4 bg-[#633917] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
                 {current.badge}
               </span>
             )}
@@ -87,7 +87,7 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
 
           <div className="md:col-span-7 space-y-4">
             <span className="text-xs font-bold text-[#8E5B32] uppercase tracking-wider">
-              {current.category} • {current.collection || "Signature Series"}
+              {current.category} • {current.collection || "Signature Collection"}
             </span>
 
             <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D230D]">
@@ -116,7 +116,7 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
                 className="px-6 py-3 rounded-xl bg-[#633917] hover:bg-[#502A0B] text-white font-bold text-xs uppercase tracking-wider shadow-md transition flex items-center gap-2 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-[#BE185D]" />
-                <span>Khắc tên & Tùy biến</span>
+                <span>Xem chi tiết & Tùy biến</span>
               </button>
 
               <button
@@ -127,7 +127,7 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
                     name: current.name,
                     price: current.price,
                     image: current.primary_image,
-                    variant: "Mặc định",
+                    variant: "Tiêu chuẩn",
                     customText: "",
                     quantity: 1,
                   })
@@ -135,7 +135,7 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
                 className="px-5 py-3 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE8DE] border border-[#E8DFD5] text-[#3D230D] font-bold text-xs uppercase tracking-wider transition flex items-center gap-2 cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span>Thêm nhanh</span>
+                <span>Thêm vào giỏ</span>
               </button>
             </div>
           </div>
