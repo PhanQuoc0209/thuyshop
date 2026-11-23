@@ -22,7 +22,7 @@ export default function Navbar() {
     <>
       {/* Top Banner Notice */}
       <div className="bg-[#633917] text-white text-xs py-1.5 px-4 text-center font-medium tracking-wide">
-        <span>✨ Miễn phí vận chuyển cho đơn hàng từ 1.000.000đ • Tặng kèm khắc tên / thêu tên nghệ thuật ೀ</span>
+        <span>✨ Miễn phí vận chuyển toàn quốc cho đơn hàng từ 1.000.000đ • Cam kết chất lượng da cao cấp ೀ</span>
       </div>
 
       <header className="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E8DFD5] transition-all">
@@ -30,7 +30,15 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <div className="flex-shrink-0 flex items-center">
-              <Link href="/" className="flex items-center gap-3 group">
+              <Link
+                href="/"
+                onClick={() => {
+                  if (pathname === "/") {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }
+                }}
+                className="flex items-center gap-3 group cursor-pointer"
+              >
                 <img
                   src="/images/logo.png"
                   alt="Thúy Shop - Túi Xách Cao Cấp"
@@ -47,6 +55,11 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
+                    onClick={() => {
+                      if (link.href === "/" && pathname === "/") {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }
+                    }}
                     className={`relative py-2 text-sm font-medium transition-colors hover:text-[#633917] ${
                       isActive ? "text-[#633917] font-semibold" : "text-[#55473F]"
                     }`}
@@ -114,7 +127,15 @@ export default function Navbar() {
           <div className="relative ml-auto w-4/5 max-w-sm h-full bg-[#FAF7F2] shadow-2xl p-6 flex flex-col justify-between z-10 border-l border-[#E8DFD5]">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-[#E8DFD5]">
-                <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+                <Link
+                  href="/"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    if (pathname === "/") {
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                >
                   <img
                     src="/images/logo.png"
                     alt="Thúy Shop - Túi Xách Cao Cấp"
@@ -135,7 +156,12 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      if (link.href === "/" && pathname === "/") {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }
+                    }}
                     className="flex items-center justify-between px-3 py-2.5 rounded-lg text-[#3D230D] font-medium hover:bg-[#EFE8DE] transition"
                   >
                     <span>{link.label}</span>

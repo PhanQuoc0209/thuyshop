@@ -9,10 +9,6 @@ export default function ShowcaseBanner() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="reveal-on-scroll text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFE8DE] text-[#633917] text-xs font-semibold uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-[#BE185D]" />
-            <span>Nghệ thuật chế tác kim hoàn & da thủ công</span>
-          </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#3D230D]">
             Đẳng cấp sang trọng trong từng chi tiết ೀ
           </h2>

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { fetchProductById, Product, formatVND } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
+import { useChat } from "@/context/ChatContext";
 import Link from "next/link";
 import {
   Sparkles,
@@ -14,6 +15,7 @@ import {
   Truck,
   Heart,
   Share2,
+  MessageSquare,
 } from "lucide-react";
 
 const DEFAULT_VARIANTS = ["Nâu Tây Classic", "Trắng Kem", "Hồng Nude Pastel", "Đen Huyền Bí"];
@@ -22,6 +24,7 @@ export default function ProductDetailPage() {
   const params = useParams();
   const router = useRouter();
   const { addToCart, setIsCartOpen } = useCart();
+  const { openChatWithProduct } = useChat();
 
   const id = params?.id as string;
   const [product, setProduct] = useState<Product | null>(null);
@@ -109,7 +112,7 @@ export default function ProductDetailPage() {
         </Link>
         <span>/</span>
         <span className="text-[#3D230D] font-semibold truncate max-w-xs">
-          {product.name}
+          {product.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "")}
         </span>
       </div>
 
@@ -125,22 +128,6 @@ export default function ProductDetailPage() {
                 (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
               }}
             />
-
-            {/* Custom Engraving Tag Overlay */}
-            {customText.trim() && (
-              <div className="absolute bottom-6 inset-x-6 bg-white/95 backdrop-blur-md px-5 py-3 rounded-2xl border border-[#BE185D]/30 shadow-lg flex items-center justify-between animate-in zoom-in-95">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-[#BE185D]" />
-                  <span className="text-xs text-[#6B5E57] font-medium">Chữ khắc trên da:</span>
-                  <span className="font-serif italic font-bold text-base text-[#633917]">
-                    &ldquo;{customText}&rdquo;
-                  </span>
-                </div>
-                <span className="text-[10px] text-[#BE185D] font-bold uppercase tracking-wider">
-                  FREE ೀ
-                </span>
-              </div>
-            )}
           </div>
 
           {/* Thumbnails */}
@@ -172,7 +159,7 @@ export default function ProductDetailPage() {
                 {product.category} • {product.collection || "Signature Series"}
               </span>
               <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D230D] mt-1">
-                {product.name}
+                {product.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "")}
               </h1>
 
               <div className="mt-3 flex items-baseline gap-3">
@@ -215,26 +202,20 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            {/* Custom Embroidery Input */}
+            {/* Note for shop */}
             <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD5] space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="flex items-center gap-1.5 text-xs font-bold text-[#3D230D] uppercase tracking-wider">
-                  <Sparkles className="w-4 h-4 text-[#BE185D]" />
-                  <span>Nội dung khắc tên / thêu tên</span>
-                </label>
-                <span className="text-[11px] font-semibold text-[#BE185D]">Miễn phí</span>
-              </div>
-              <input
-                type="text"
-                maxLength={30}
+              <label className="flex items-center gap-1.5 text-xs font-bold text-[#3D230D] uppercase tracking-wider">
+                <MessageSquare className="w-4 h-4 text-[#633917]" />
+                <span>Ghi chú cho shop</span>
+              </label>
+              <textarea
+                rows={2}
+                maxLength={200}
                 value={customText}
                 onChange={(e) => setCustomText(e.target.value)}
-                placeholder="VD: Thu Trang ೀ, Hải Yến 1998, ..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD5] bg-white text-sm text-[#3D230D] focus:outline-none focus:ring-2 focus:ring-[#633917]/30"
+                placeholder="Ghi chú cho shop (VD: màu sắc ưu tiên, đóng gói quà tặng, hẹn giờ nhận hàng...)"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD5] bg-white text-sm text-[#3D230D] focus:outline-none focus:ring-2 focus:ring-[#633917]/30 resize-none"
               />
-              <p className="text-[11px] text-[#786C64]">
-                💡 Tặng kèm nơ lụa và thiệp viết tay cho mọi đơn hàng đặt trước.
-              </p>
             </div>
 
             {/* Quantity */}
@@ -264,24 +245,42 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="mt-8 pt-6 border-t border-[#E8DFD5] flex flex-col sm:flex-row gap-3">
+          {/* Action Buttons & Shopee Chat */}
+          <div className="mt-8 pt-6 border-t border-[#E8DFD5] space-y-3">
             <button
               type="button"
-              onClick={() => handleAddToCart(false)}
-              className="flex-1 py-3.5 px-4 rounded-xl border-2 border-[#633917] text-[#633917] hover:bg-[#633917]/5 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer"
+              onClick={() => {
+                openChatWithProduct({
+                  id: product.id,
+                  name: product.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, ""),
+                  price: product.price,
+                  image: images[selectedImage] || product.primary_image,
+                });
+              }}
+              className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#FAF7F2] border-2 border-[#BE185D]/30 hover:border-[#BE185D] text-[#BE185D] font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
             >
-              <ShoppingBag className="w-4 h-4" />
-              <span>Thêm vào giỏ</span>
+              <MessageSquare className="w-4 h-4 text-[#BE185D]" />
+              <span>Chat ngay với Shop về sản phẩm này</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => handleAddToCart(true)}
-              className="flex-1 py-3.5 px-4 rounded-xl bg-[#633917] hover:bg-[#502A0B] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>Mua ngay</span>
-            </button>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                onClick={() => handleAddToCart(false)}
+                className="flex-1 py-3.5 px-4 rounded-xl border-2 border-[#633917] text-[#633917] hover:bg-[#633917]/5 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                <span>Thêm vào giỏ</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleAddToCart(true)}
+                className="flex-1 py-3.5 px-4 rounded-xl bg-[#633917] hover:bg-[#502A0B] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Mua ngay</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

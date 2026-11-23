@@ -7,38 +7,52 @@ export default function ScrollObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Function to observe reveal-on-scroll elements
-    const handleObserve = () => {
+    // IntersectionObserver to reveal elements as they enter viewport
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            intersectionObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.05,
+        rootMargin: "0px 0px 50px 0px",
+      }
+    );
+
+    const observeUnrevealed = () => {
       const elements = document.querySelectorAll(".reveal-on-scroll:not(.revealed)");
-      if (elements.length === 0) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("revealed");
-              // Once revealed, no need to re-observe
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.08,
-          rootMargin: "0px 0px -40px 0px",
+      elements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        // If already within or above viewport, immediately reveal
+        if (rect.top <= window.innerHeight + 50 && rect.bottom >= 0) {
+          el.classList.add("revealed");
+        } else {
+          intersectionObserver.observe(el);
         }
-      );
-
-      elements.forEach((el) => observer.observe(el));
-      return observer;
+      });
     };
 
-    // Small delay to ensure DOM is fully rendered
-    const timeout = setTimeout(() => {
-      const observer = handleObserve();
-      return () => observer?.disconnect();
-    }, 50);
+    // Initial check
+    observeUnrevealed();
 
-    return () => clearTimeout(timeout);
+    // MutationObserver to catch dynamically added items (e.g. category switch, search, tab change)
+    const mutationObserver = new MutationObserver(() => {
+      observeUnrevealed();
+    });
+
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+
+    return () => {
+      intersectionObserver.disconnect();
+      mutationObserver.disconnect();
+    };
   }, [pathname]);
 
   return null;
