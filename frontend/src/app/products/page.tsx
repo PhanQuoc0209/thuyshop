@@ -64,10 +64,10 @@ export default function ProductsPage() {
           Thúy Shop Luxury Collection
         </span>
         <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#3D230D]">
-          Danh mục sản phẩm (29 mẫu túi) ೀ
+          Danh mục sản phẩm ೀ
         </h1>
         <p className="mt-2 text-sm text-[#6B5E57]">
-          Bộ sưu tập cốp dạ hội, túi hình quả trứng và túi xách da cao cấp sắp xếp theo đúng thứ tự (Mẫu 1 đến Mẫu 29).
+          Bộ sưu tập cốp dạ hội, túi hình quả trứng và túi xách da cao cấp thời thượng.
         </p>
       </div>
 

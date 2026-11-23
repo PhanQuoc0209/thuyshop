@@ -117,7 +117,7 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
             onClick={() => onOpenDetail(product)}
             className="font-serif font-bold text-base text-[#3D230D] line-clamp-2 hover:text-[#633917] transition cursor-pointer"
           >
-            {product.name}
+            {product.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "")}
           </h3>
           <p className="mt-1.5 text-xs text-[#6B5E57] line-clamp-2 leading-relaxed">
             {product.short_description}

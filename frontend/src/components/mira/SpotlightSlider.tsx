@@ -26,13 +26,13 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
     setCurrentIndex((prev) => (prev < items.length - 1 ? prev + 1 : 0));
   }, [items.length]);
 
-  // Autoplay every 5 seconds (5000ms)
+  // Autoplay every 3 seconds (3000ms) - faster than 5s as requested
   useEffect(() => {
     if (isPaused || items.length <= 1) return;
 
     const timer = setInterval(() => {
       handleNext();
-    }, 5000);
+    }, 3000);
 
     return () => clearInterval(timer);
   }, [isPaused, items.length, handleNext]);
@@ -48,7 +48,7 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
           <div className="reveal-on-scroll">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#633917] text-xs font-semibold uppercase tracking-wider mb-2 border border-[#E8DFD5]">
               <Sparkles className="w-3.5 h-3.5 text-[#BE185D]" />
-              <span>Tiêu Điểm Dạ Hội • Tự động chuyển 5s</span>
+              <span>Tiêu Điểm Dạ Hội</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#3D230D]">
               Sản phẩm nổi bật ೀ
@@ -71,7 +71,7 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
                 {currentIndex + 1 < 10 ? `0${currentIndex + 1}` : currentIndex + 1} /{" "}
                 {items.length < 10 ? `0${items.length}` : items.length}
               </span>
-              {/* 5-second progress bar animation */}
+              {/* 3-second progress bar animation */}
               <div className="w-16 h-1 bg-[#E8DFD5] rounded-full mt-1.5 overflow-hidden">
                 <div
                   key={`${currentIndex}-${isPaused}`}
@@ -79,7 +79,7 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
                     !isPaused ? "animate-progress" : ""
                   }`}
                   style={{
-                    animationDuration: "5000ms",
+                    animationDuration: "3000ms",
                     animationTimingFunction: "linear",
                     animationFillMode: "forwards",
                   }}
@@ -137,7 +137,7 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
             </span>
 
             <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D230D]">
-              {current.name}
+              {current.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "")}
             </h3>
 
             <p className="text-sm text-[#6B5E57] leading-relaxed">

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import HeroSection from "@/components/mira/HeroSection";
 import ProductCard from "@/components/mira/ProductCard";
 import ProductDetailModal from "@/components/mira/ProductDetailModal";
@@ -8,10 +9,10 @@ import ShowcaseBanner from "@/components/mira/ShowcaseBanner";
 import SpotlightSlider from "@/components/mira/SpotlightSlider";
 import FeedbackSection from "@/components/mira/FeedbackSection";
 import { Product, fetchProducts } from "@/lib/api";
-import { Sparkles, Layers } from "lucide-react";
+import { Sparkles, Layers, ArrowRight } from "lucide-react";
 
 const CATEGORIES = [
-  { label: "Tất cả sản phẩm (27+)", slug: "all" },
+  { label: "Tất cả sản phẩm", slug: "all" },
   { label: "Túi Dạ Hội & Cốp Tiệc", slug: "tui-da-hoi" },
   { label: "Túi Quả Trứng Độc Bản", slug: "tui-qua-trung" },
   { label: "Túi Thiết Kế & Hoa Voan", slug: "tui-thiet-ke" },
@@ -62,10 +63,10 @@ export default function HomePage() {
             <span>Bộ Sưu Tập Túi Xách & Cốp Dạ Hội</span>
           </div>
           <h2 className="reveal-on-scroll reveal-delay-1 text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#3D230D]">
-            Khám phá 29 Mẫu Túi Cao Cấp & Độc Bản ೀ
+            Khám phá các mẫu túi cao cấp & độc bản ೀ
           </h2>
           <p className="reveal-on-scroll reveal-delay-2 mt-2 text-sm sm:text-base text-[#6B5E57]">
-            Tất cả sản phẩm đều được sắp xếp theo đúng thứ tự (Mẫu 1 đến Mẫu 29), chế tác thủ công tinh xảo, chụp ảnh sắc nét 100% không che khuất bất kỳ chi tiết quai xách, dây xích hay khóa kim loại.
+            Bộ sưu tập túi xách dạ hội và cốp da cao cấp được chế tác thủ công tinh xảo, chất liệu thượng hạng tôn vinh vẻ đẹp quý phái.
           </p>
 
           {/* Category Filter Tabs */}
@@ -112,15 +113,30 @@ export default function HomePage() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredProducts.map((prod) => (
-              <ProductCard
-                key={prod.id}
-                product={prod}
-                onOpenDetail={(p) => setSelectedProduct(p)}
-              />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {(activeCategory === "all" ? filteredProducts.slice(0, 6) : filteredProducts).map((prod) => (
+                <ProductCard
+                  key={prod.id}
+                  product={prod}
+                  onOpenDetail={(p) => setSelectedProduct(p)}
+                />
+              ))}
+            </div>
+
+            {/* View All Button */}
+            {activeCategory === "all" && filteredProducts.length > 6 && (
+              <div className="reveal-on-scroll mt-12 text-center">
+                <Link
+                  href="/products"
+                  className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#633917] hover:bg-[#502A0B] text-white font-medium text-sm tracking-wide shadow-md hover:shadow-lg transition group cursor-pointer"
+                >
+                  <span>XEM TẤT CẢ SẢN PHẨM</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
+            )}
+          </>
         )}
       </section>
 

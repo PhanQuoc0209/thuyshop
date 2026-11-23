@@ -22,24 +22,19 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Text Column */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="anim-fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFE8DE] text-[#633917] text-xs font-semibold tracking-wide uppercase">
-              <Sparkles className="w-4 h-4 text-[#BE185D]" />
-              <span>Luxury Evening Clutch & Handbag Collection</span>
-            </div>
-
-            <h1 className="anim-fade-up anim-delay-1 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#3D230D] leading-[1.15]">
+            <h1 className="anim-fade-up text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#3D230D] leading-[1.15]">
               THÚY SHOP <br />
               <span className="text-[#633917] font-normal italic font-serif">
                 Túi Dạ Tiệc, Cốp Ngọc Trai & Hoa Đá Hoàng Gia ೀ
               </span>
             </h1>
 
-            <p className="anim-fade-up anim-delay-2 text-base sm:text-lg text-[#55473F] leading-relaxed max-w-xl">
+            <p className="anim-fade-up anim-delay-1 text-base sm:text-lg text-[#55473F] leading-relaxed max-w-xl">
               Bộ sưu tập túi xách dạ hội thủ công cao cấp đính ngọc trai, pha lê lộng lẫy và cốp trứng mạ vàng tráng gương sang trọng cho các sự kiện thượng lưu.
             </p>
 
             {/* CTAs */}
-            <div className="anim-fade-up anim-delay-3 flex flex-wrap items-center gap-4 pt-2">
+            <div className="anim-fade-up anim-delay-2 flex flex-wrap items-center gap-4 pt-2">
               <button
                 type="button"
                 onClick={scrollToProducts}
@@ -53,12 +48,12 @@ export default function HeroSection() {
                 href="/products"
                 className="px-6 py-3.5 rounded-full bg-white hover:bg-[#EFE8DE] border border-[#E8DFD5] text-[#3D230D] font-medium text-sm transition"
               >
-                Tất cả 29 mẫu túi cao cấp
+                Xem tất cả mẫu túi cao cấp
               </Link>
             </div>
 
             {/* Key Value Props */}
-            <div className="anim-fade-up anim-delay-4 grid grid-cols-3 gap-4 pt-6 border-t border-[#E8DFD5]">
+            <div className="anim-fade-up anim-delay-3 grid grid-cols-3 gap-4 pt-6 border-t border-[#E8DFD5]">
               <div className="flex items-center gap-2.5">
                 <ShieldCheck className="w-5 h-5 text-[#633917] flex-shrink-0" />
                 <span className="text-xs text-[#55473F] font-medium">Đính đá pha lê & ngọc trai 100%</span>
@@ -95,7 +90,7 @@ export default function HeroSection() {
                       Tuyệt Phẩm Dạ Hội
                     </p>
                     <p className="text-sm font-bold text-[#3D230D]">
-                      Túi 8 – Cốp Hoa Đá Mạ Vàng
+                      Cốp Hoa Đá Mạ Vàng
                     </p>
                   </div>
                   <span className="text-xs font-bold text-[#633917] px-3 py-1 bg-[#633917]/10 rounded-full">

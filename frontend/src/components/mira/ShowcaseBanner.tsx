@@ -28,7 +28,7 @@ export default function ShowcaseBanner() {
             <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[16/11] bg-white p-4 flex items-center justify-center group">
               <img
                 src="/images/products/tui-v3-67.jpg"
-                alt="Túi 22 Cốp ngọc trai vòm sóng bạc pha lê"
+                alt="Cốp ngọc trai vòm sóng bạc pha lê"
                 className="w-full h-full object-contain drop-shadow-md transition-transform duration-700 group-hover:scale-105"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
@@ -40,7 +40,7 @@ export default function ShowcaseBanner() {
                     Kiệt tác thủ công 18.100.000₫
                   </span>
                   <h3 className="font-serif text-xl sm:text-2xl font-bold mt-2">
-                    Túi 22 – Cốp Ngọc Trai Vòm Sóng Bạc Pha Lê
+                    Cốp Ngọc Trai Vòm Sóng Bạc Pha Lê
                   </h3>
                 </div>
               </div>

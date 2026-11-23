@@ -135,7 +135,7 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
                   {product.category}
                 </span>
                 <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#3D230D] mt-1">
-                  {product.name}
+                  {product.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "")}
                 </h2>
                 <div className="mt-2 flex items-baseline gap-3">
                   <span className="text-2xl font-bold text-[#633917]">

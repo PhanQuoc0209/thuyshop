@@ -1,6 +1,7 @@
-import json, re
+import json, re, os
 
-with open('models_v3.json', 'r', encoding='utf-8') as f:
+json_path = os.path.join(os.path.dirname(__file__), 'models_v3.json')
+with open(json_path, 'r', encoding='utf-8') as f:
     models = json.load(f)
 
 def clean_price(p):
@@ -78,8 +79,8 @@ for m in models:
     
     cat_slug, cat_name = category_map.get(mid, ('tui-da-cao-cap', 'Túi Xách Da Cao Cấp'))
     
-    # Keep format: "Túi {id} – {Name}"
-    title = f"Túi {mid} – {m['name'].title()}"
+    # Pure bag name without "Túi {id} – " prefix as requested by user
+    title = m['name'].strip().title()
     
     item = {
         'id': mid,
@@ -94,8 +95,8 @@ for m in models:
         'variants': variants,
         'collection': 'Bộ Sưu Tập Thúy Shop Luxury',
         'badge': 'BEST SELLER' if mid in [1, 2, 8, 11, 22] else ('HOT DEAL' if mid in [4, 6, 16, 29] else 'LUXURY'),
-        'short_description': f"Mẫu Túi {mid} trong bộ sưu tập cao cấp của Thúy Shop. Thiết kế sang trọng với {len(variants)} tùy chọn màu sắc và kiểu dáng.",
-        'description': f"Sản phẩm Túi {mid}: {m['name']}. Chế tác thủ công tinh xảo, chất liệu cao cấp bền đẹp, quai xách và phụ kiện sang trọng. Thích hợp cho dự tiệc, dạ hội, sự kiện và sử dụng hằng ngày.",
+        'short_description': f"Thiết kế cao cấp trong bộ sưu tập thời thượng của Thúy Shop với {len(variants)} tùy chọn màu sắc và kiểu dáng tôn vinh nét đẹp quý phái.",
+        'description': f"Sản phẩm {m['name'].title()}. Chế tác thủ công tinh xảo, chất liệu cao cấp bền đẹp, quai xách và phụ kiện sang trọng. Thích hợp cho dự tiệc, dạ hội, sự kiện và phong cách thời thượng.",
         'is_featured': 1,
         'in_stock': 1,
         'allow_embroidery': 1
