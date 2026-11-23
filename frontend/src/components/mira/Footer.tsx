@@ -158,7 +158,7 @@ export default function Footer() {
 
             {/* Ministry of Industry and Trade verified pill */}
             <div className="pt-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-emerald-600/30 bg-emerald-50 text-emerald-800 text-[11px] font-semibold">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-emerald-600/30 bg-emerald-50 text-emerald-800 text-[11px] font-semibold">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>Đã đăng ký thông báo Bộ Công Thương</span>
               </div>

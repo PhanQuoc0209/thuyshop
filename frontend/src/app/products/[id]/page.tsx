@@ -119,11 +119,11 @@ export default function ProductDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         {/* Gallery */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="relative aspect-square rounded-3xl overflow-hidden bg-[#FAF7F2] border border-[#E8DFD5] shadow-sm p-4 flex items-center justify-center">
+          <div className="relative aspect-square overflow-hidden bg-[#FAF7F2] border border-[#EAE6E1] p-4 flex items-center justify-center">
             <img
               src={images[selectedImage]}
               alt={product.name}
-              className="w-full h-full object-contain drop-shadow-sm"
+              className="w-full h-full object-contain"
               onError={(e) => {
                 (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
               }}
@@ -138,9 +138,9 @@ export default function ProductDetailPage() {
                   key={idx}
                   type="button"
                   onClick={() => setSelectedImage(idx)}
-                  className={`relative w-20 h-20 rounded-2xl overflow-hidden border-2 flex-shrink-0 transition cursor-pointer ${
+                  className={`relative w-20 h-20 overflow-hidden border-2 flex-shrink-0 transition cursor-pointer ${
                     selectedImage === idx
-                      ? "border-[#633917] ring-2 ring-[#633917]/20"
+                      ? "border-[#4A3324]"
                       : "border-transparent opacity-70 hover:opacity-100"
                   }`}
                 >
@@ -152,18 +152,18 @@ export default function ProductDetailPage() {
         </div>
 
         {/* Product Details & Purchase Controls */}
-        <div className="lg:col-span-5 bg-white rounded-3xl border border-[#E8DFD5] p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-white border border-[#EAE6E1] p-6 sm:p-8 flex flex-col justify-between">
           <div className="space-y-6">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#8E5B32]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5A3825]">
                 {product.category} • {product.collection || "Signature Series"}
               </span>
-              <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D230D] mt-1">
+              <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D2B1F] mt-1">
                 {product.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "")}
               </h1>
 
               <div className="mt-3 flex items-baseline gap-3">
-                <span className="text-2xl font-bold text-[#633917]">
+                <span className="text-2xl font-bold text-[#5A3825]">
                   {formatVND(product.price)}
                 </span>
                 {product.regular_price > product.price && (
@@ -174,14 +174,14 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#6B5E57] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#55473F] leading-relaxed">
               {product.description || product.short_description}
             </p>
 
             {/* Variant */}
             <div>
-              <label className="block text-xs font-bold text-[#3D230D] uppercase tracking-wider mb-2">
-                Màu sắc / Phiên bản: <span className="text-[#633917]">{selectedVariant}</span>
+              <label className="block text-xs font-bold text-[#3D2B1F] uppercase tracking-wider mb-2">
+                Màu sắc / Phiên bản: <span className="text-[#5A3825]">{selectedVariant}</span>
               </label>
               <div className="grid grid-cols-2 gap-2">
                 {DEFAULT_VARIANTS.map((v) => (
@@ -189,23 +189,23 @@ export default function ProductDetailPage() {
                     key={v}
                     type="button"
                     onClick={() => setSelectedVariant(v)}
-                    className={`px-3 py-2 text-xs rounded-xl border text-left font-medium transition flex items-center justify-between cursor-pointer ${
+                    className={`px-3 py-2 text-xs border text-left font-medium transition flex items-center justify-between cursor-pointer ${
                       selectedVariant === v
-                        ? "border-[#633917] bg-[#633917]/5 text-[#633917] font-semibold"
-                        : "border-[#E8DFD5] text-[#55473F] hover:bg-[#FAF7F2]"
+                        ? "border-[#4A3324] bg-[#FAF8F5] text-[#4A3324] font-semibold"
+                        : "border-[#EAE6E1] text-[#55473F] hover:bg-[#FAF8F5]"
                     }`}
                   >
                     <span>{v}</span>
-                    {selectedVariant === v && <Check className="w-3.5 h-3.5 text-[#633917]" />}
+                    {selectedVariant === v && <Check className="w-3.5 h-3.5 text-[#4A3324]" />}
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Note for shop */}
-            <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD5] space-y-2">
-              <label className="flex items-center gap-1.5 text-xs font-bold text-[#3D230D] uppercase tracking-wider">
-                <MessageSquare className="w-4 h-4 text-[#633917]" />
+            <div className="p-4 bg-[#FAF8F5] border border-[#EAE6E1] space-y-2">
+              <label className="flex items-center gap-1.5 text-xs font-bold text-[#3D2B1F] uppercase tracking-wider">
+                <MessageSquare className="w-4 h-4 text-[#5A3825]" />
                 <span>Ghi chú cho shop</span>
               </label>
               <textarea
@@ -214,30 +214,30 @@ export default function ProductDetailPage() {
                 value={customText}
                 onChange={(e) => setCustomText(e.target.value)}
                 placeholder="Ghi chú cho shop (VD: màu sắc ưu tiên, đóng gói quà tặng, hẹn giờ nhận hàng...)"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD5] bg-white text-sm text-[#3D230D] focus:outline-none focus:ring-2 focus:ring-[#633917]/30 resize-none"
+                className="w-full px-3.5 py-2.5 border border-[#EAE6E1] bg-white text-sm text-[#3D2B1F] focus:outline-none focus:border-[#4A3324] resize-none"
               />
             </div>
 
             {/* Quantity */}
             <div className="flex items-center gap-4">
-              <span className="text-xs font-bold text-[#3D230D] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#3D2B1F] uppercase tracking-wider">
                 Số lượng:
               </span>
-              <div className="flex items-center border border-[#E8DFD5] rounded-xl overflow-hidden bg-[#FAF7F2]">
+              <div className="flex items-center border border-[#EAE6E1] bg-[#FAF8F5]">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="w-9 h-9 flex items-center justify-center text-sm font-bold text-[#55473F] hover:bg-[#EFE8DE] cursor-pointer"
+                  className="w-9 h-9 flex items-center justify-center text-sm font-bold text-[#55473F] hover:bg-[#EAE6E1] cursor-pointer"
                 >
                   -
                 </button>
-                <span className="w-10 text-center text-sm font-bold text-[#3D230D]">
+                <span className="w-10 text-center text-sm font-bold text-[#3D2B1F]">
                   {quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => q + 1)}
-                  className="w-9 h-9 flex items-center justify-center text-sm font-bold text-[#55473F] hover:bg-[#EFE8DE] cursor-pointer"
+                  className="w-9 h-9 flex items-center justify-center text-sm font-bold text-[#55473F] hover:bg-[#EAE6E1] cursor-pointer"
                 >
                   +
                 </button>
@@ -246,7 +246,7 @@ export default function ProductDetailPage() {
           </div>
 
           {/* Action Buttons & Shopee Chat */}
-          <div className="mt-8 pt-6 border-t border-[#E8DFD5] space-y-3">
+          <div className="mt-8 pt-6 border-t border-[#EAE6E1] space-y-3">
             <button
               type="button"
               onClick={() => {
@@ -257,9 +257,9 @@ export default function ProductDetailPage() {
                   image: images[selectedImage] || product.primary_image,
                 });
               }}
-              className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#FAF7F2] border-2 border-[#BE185D]/30 hover:border-[#BE185D] text-[#BE185D] font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              className="w-full py-2.5 px-4 bg-white hover:bg-[#FAF8F5] border border-[#5A3825] text-[#5A3825] font-sans font-medium text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer"
             >
-              <MessageSquare className="w-4 h-4 text-[#BE185D]" />
+              <MessageSquare className="w-4 h-4 text-[#5A3825]" />
               <span>Chat ngay với Shop về sản phẩm này</span>
             </button>
 
@@ -267,7 +267,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => handleAddToCart(false)}
-                className="flex-1 py-3.5 px-4 rounded-xl border-2 border-[#633917] text-[#633917] hover:bg-[#633917]/5 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 px-4 border border-[#4A3324] text-[#4A3324] hover:bg-[#4A3324] hover:text-white font-sans font-medium text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Thêm vào giỏ</span>
@@ -276,7 +276,7 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 onClick={() => handleAddToCart(true)}
-                className="flex-1 py-3.5 px-4 rounded-xl bg-[#633917] hover:bg-[#502A0B] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 px-4 bg-[#4A3324] hover:bg-[#3D2B1F] text-white font-sans font-medium text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Mua ngay</span>
               </button>

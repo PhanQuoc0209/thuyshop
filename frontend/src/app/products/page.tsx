@@ -72,7 +72,7 @@ export default function ProductsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-3xl p-4 sm:p-5 border border-[#E8DFD5] shadow-xs mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-5 border border-[#EAE6E1] mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Category Pills */}
         <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
           {CATEGORIES.map((cat) => (
@@ -80,10 +80,10 @@ export default function ProductsPage() {
               key={cat.slug}
               type="button"
               onClick={() => setActiveCategory(cat.slug)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+              className={`px-4 py-2 text-xs font-medium tracking-wider uppercase transition cursor-pointer ${
                 activeCategory === cat.slug
-                  ? "bg-[#633917] text-white shadow-xs"
-                  : "bg-[#FAF7F2] text-[#55473F] hover:bg-[#EFE8DE] border border-[#E8DFD5]"
+                  ? "bg-[#4A3324] text-white"
+                  : "bg-[#FAF8F5] text-[#55473F] hover:bg-[#EAE6E1] border border-[#EAE6E1]"
               }`}
             >
               {cat.label}
@@ -101,7 +101,7 @@ export default function ProductsPage() {
               placeholder="Tìm theo tên túi, chất liệu..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[#E8DFD5] bg-[#FAF7F2] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#633917]"
+              className="w-full pl-9 pr-3 py-2 text-xs border border-[#EAE6E1] bg-[#FAF8F5] focus:bg-white focus:outline-none focus:border-[#4A3324]"
             />
           </div>
 
@@ -109,7 +109,7 @@ export default function ProductsPage() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl border border-[#E8DFD5] bg-[#FAF7F2] text-[#3D230D] focus:outline-none font-medium cursor-pointer"
+            className="px-3 py-2 text-xs border border-[#EAE6E1] bg-[#FAF8F5] text-[#3D2B1F] focus:outline-none font-medium cursor-pointer"
           >
             <option value="featured">Nổi bật nhất</option>
             <option value="price-asc">Giá: Thấp đến Cao</option>
@@ -120,14 +120,14 @@ export default function ProductsPage() {
 
       {/* Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 animate-pulse">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="h-96 bg-[#EFE8DE] rounded-3xl" />
+            <div key={i} className="h-96 bg-[#EFECE6] border border-[#EAE6E1]" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-[#E8DFD5] p-8">
-          <p className="font-serif font-bold text-lg text-[#3D230D]">
+        <div className="text-center py-20 bg-white border border-[#EAE6E1] p-8">
+          <p className="font-serif font-bold text-lg text-[#3D2B1F]">
             Không tìm thấy sản phẩm phù hợp.
           </p>
           <button
@@ -136,13 +136,13 @@ export default function ProductsPage() {
               setActiveCategory("all");
               setSearchQuery("");
             }}
-            className="mt-4 px-6 py-2.5 rounded-xl bg-[#633917] text-white text-xs font-bold uppercase tracking-wider"
+            className="mt-4 px-8 py-2.5 bg-[#4A3324] text-white text-xs font-sans tracking-[0.15em] uppercase font-medium hover:bg-[#3D2B1F] cursor-pointer"
           >
             Xóa bộ lọc
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {filtered.map((prod) => (
             <ProductCard
               key={prod.id}

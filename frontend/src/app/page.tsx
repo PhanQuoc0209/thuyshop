@@ -5,16 +5,16 @@ import Link from "next/link";
 import HeroSection from "@/components/mira/HeroSection";
 import ProductCard from "@/components/mira/ProductCard";
 import ProductDetailModal from "@/components/mira/ProductDetailModal";
-import ShowcaseBanner from "@/components/mira/ShowcaseBanner";
 import SpotlightSlider from "@/components/mira/SpotlightSlider";
 import FeedbackSection from "@/components/mira/FeedbackSection";
 import { Product, fetchProducts } from "@/lib/api";
-import { Sparkles, Layers, ArrowRight } from "lucide-react";
+import { Layers, ArrowRight } from "lucide-react";
 
 export default function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [visibleCount, setVisibleCount] = useState(4);
 
   useEffect(() => {
     async function loadData() {
@@ -32,34 +32,24 @@ export default function HomePage() {
   }, []);
 
   const sortedProducts = [...products].sort((a, b) => a.id - b.id);
-  const displayedProducts = sortedProducts.slice(0, 6);
+  const displayedProducts = sortedProducts.slice(0, visibleCount);
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Hero Section */}
+    <div className="flex flex-col min-h-screen bg-[#FCFBF9]">
+      {/* Hero Section (Image 2) */}
       <HeroSection />
 
-      {/* Main Product Catalog Section */}
-      <section id="to-product" className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        {/* Header & Subtitle */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10">
-          <h2 className="reveal-on-scroll text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#3D230D]">
-            Khám phá các mẫu túi cao cấp & độc bản ೀ
-          </h2>
-          <p className="reveal-on-scroll reveal-delay-1 mt-2 text-sm sm:text-base text-[#6B5E57]">
-            Bộ sưu tập túi xách dạ hội và cốp da cao cấp được chế tác thủ công tinh xảo, chất liệu thượng hạng tôn vinh vẻ đẹp quý phái.
-          </p>
-        </div>
-
-        {/* Product Cards Grid */}
+      {/* Main Product Catalog Section (Image 3) */}
+      <section id="catalog" className="py-14 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        {/* Product Cards 2-Column Grid matching Image 3 */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
-            {[...Array(6)].map((_, i) => (
-              <div key={i} className="h-96 bg-[#EFE8DE] rounded-3xl" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 animate-pulse">
+            {[...Array(4)].map((_, i) => (
+              <div key={i} className="h-80 bg-[#EFECE6] border border-[#EAE6E1]" />
             ))}
           </div>
         ) : displayedProducts.length === 0 ? (
-          <div className="text-center py-16 bg-white rounded-3xl border border-[#E8DFD5] p-8">
+          <div className="text-center py-16 bg-white border border-[#EAE6E1] p-8">
             <Layers className="w-12 h-12 text-[#8E5B32] mx-auto mb-3" />
             <p className="text-base font-serif font-bold text-[#3D230D]">
               Đang cập nhật sản phẩm.
@@ -67,7 +57,7 @@ export default function HomePage() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
               {displayedProducts.map((prod) => (
                 <ProductCard
                   key={prod.id}
@@ -77,32 +67,37 @@ export default function HomePage() {
               ))}
             </div>
 
-            {/* View All Button */}
-            {sortedProducts.length > 6 && (
-              <div className="reveal-on-scroll mt-12 text-center">
+            {/* Load More Button matching Image 3 */}
+            <div className="mt-12 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
+              {visibleCount < sortedProducts.length ? (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => Math.min(prev + 4, sortedProducts.length))}
+                  className="px-10 py-3 rounded-full border border-[#4A3324] text-[#4A3324] bg-white hover:bg-[#4A3324] hover:text-white transition-all duration-300 font-sans text-xs tracking-[0.2em] uppercase font-medium shadow-xs cursor-pointer"
+                >
+                  XEM THÊM
+                </button>
+              ) : (
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#633917] hover:bg-[#502A0B] text-white font-medium text-sm tracking-wide shadow-md hover:shadow-lg transition group cursor-pointer"
+                  className="px-10 py-3 rounded-full border border-[#4A3324] text-[#4A3324] bg-white hover:bg-[#4A3324] hover:text-white transition-all duration-300 font-sans text-xs tracking-[0.2em] uppercase font-medium shadow-xs cursor-pointer inline-flex items-center gap-2"
                 >
-                  <span>XEM TẤT CẢ SẢN PHẨM</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <span>XEM TẤT CẢ ({sortedProducts.length} MẪU)</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-              </div>
-            )}
+              )}
+            </div>
           </>
         )}
       </section>
 
-      {/* Middle Showcase Section */}
-      <ShowcaseBanner />
-
-      {/* Spotlight Feature Slider */}
+      {/* Spotlight Feature Slider (Image 4) */}
       <SpotlightSlider
         products={sortedProducts}
         onOpenDetail={(p) => setSelectedProduct(p)}
       />
 
-      {/* Customer Feedback */}
+      {/* Customer Feedback (Image 5) */}
       <FeedbackSection />
 
       {/* Product Detail & Customization Modal */}

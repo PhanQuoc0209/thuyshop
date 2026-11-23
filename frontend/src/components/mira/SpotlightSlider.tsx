@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { Product, formatVND } from "@/lib/api";
-import { Sparkles, ChevronLeft, ChevronRight, ShoppingBag, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, ShoppingBag, Eye, Zap } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { useRouter } from "next/navigation";
 
 interface SpotlightSliderProps {
   products: Product[];
@@ -13,9 +14,9 @@ interface SpotlightSliderProps {
 export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSliderProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const { addToCart } = useCart();
+  const { addToCart, setIsCartOpen } = useCart();
+  const router = useRouter();
 
-  // Strict ascending order so Mẫu 1 (Túi 1) is always first
   const items = [...products].sort((a, b) => a.id - b.id);
 
   const handlePrev = useCallback(() => {
@@ -26,159 +27,173 @@ export default function SpotlightSlider({ products, onOpenDetail }: SpotlightSli
     setCurrentIndex((prev) => (prev < items.length - 1 ? prev + 1 : 0));
   }, [items.length]);
 
-  // Autoplay every 3 seconds (3000ms) - faster than 5s as requested
+  // Autoplay every 4s
   useEffect(() => {
     if (isPaused || items.length <= 1) return;
-
     const timer = setInterval(() => {
       handleNext();
-    }, 3000);
-
+    }, 4000);
     return () => clearInterval(timer);
   }, [isPaused, items.length, handleNext]);
 
   if (items.length === 0) return null;
 
   const current = items[currentIndex];
+  const cleanName = current.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "");
+
+  const handleAddToCart = () => {
+    addToCart({
+      productId: current.id,
+      name: current.name,
+      price: current.price,
+      image: current.primary_image,
+      variant: "Tiêu chuẩn",
+      customText: "",
+      quantity: 1,
+    });
+    setIsCartOpen(true);
+  };
+
+  const handleBuyNow = () => {
+    addToCart({
+      productId: current.id,
+      name: current.name,
+      price: current.price,
+      image: current.primary_image,
+      variant: "Tiêu chuẩn",
+      customText: "",
+      quantity: 1,
+    });
+    router.push("/checkout");
+  };
 
   return (
-    <section className="py-16 md:py-24 bg-[#F4EFEA] border-b border-[#E8DFD5] overflow-hidden">
+    <section id="spotlight" className="py-14 md:py-20 bg-white border-b border-[#EAE6E1] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div className="reveal-on-scroll">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#3D230D]">
-              Sản phẩm nổi bật ೀ
-            </h2>
-          </div>
-
-          {/* Navigation Controls & Progress Indicator */}
-          <div className="reveal-on-scroll reveal-delay-1 flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handlePrev}
-              className="w-10 h-10 rounded-full bg-white border border-[#E8DFD5] hover:bg-[#633917] hover:text-white hover:border-[#633917] text-[#3D230D] flex items-center justify-center transition shadow-xs cursor-pointer"
-              aria-label="Previous slide"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            <div className="flex flex-col items-center min-w-16">
-              <span className="text-xs font-bold text-[#633917]">
-                {currentIndex + 1 < 10 ? `0${currentIndex + 1}` : currentIndex + 1} /{" "}
-                {items.length < 10 ? `0${items.length}` : items.length}
-              </span>
-              {/* 3-second progress bar animation */}
-              <div className="w-16 h-1 bg-[#E8DFD5] rounded-full mt-1.5 overflow-hidden">
-                <div
-                  key={`${currentIndex}-${isPaused}`}
-                  className={`h-full bg-[#633917] rounded-full ${
-                    !isPaused ? "animate-progress" : ""
-                  }`}
-                  style={{
-                    animationDuration: "3000ms",
-                    animationTimingFunction: "linear",
-                    animationFillMode: "forwards",
-                  }}
-                />
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleNext}
-              className="w-10 h-10 rounded-full bg-white border border-[#E8DFD5] hover:bg-[#633917] hover:text-white hover:border-[#633917] text-[#3D230D] flex items-center justify-center transition shadow-xs cursor-pointer"
-              aria-label="Next slide"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsPaused((prev) => !prev)}
-              className="w-9 h-9 rounded-full bg-white border border-[#E8DFD5] hover:bg-[#EFE8DE] text-[#8E5B32] flex items-center justify-center transition shadow-xs text-xs"
-              title={isPaused ? "Tiếp tục chạy tự động" : "Tạm dừng tự động"}
-            >
-              {isPaused ? <Play className="w-3.5 h-3.5 fill-current" /> : <Pause className="w-3.5 h-3.5" />}
-            </button>
-          </div>
+        {/* Section Header: Left-aligned clean title like Image 4 */}
+        <div className="mb-6">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-[#3D2B1F] tracking-tight">
+            Sản phẩm nổi bật
+          </h2>
         </div>
 
-        {/* Featured Card Showcase with pause on hover */}
+        {/* 50/50 Split Showcase matching Image 4 - NO rounded corners */}
         <div
-          className="reveal-on-scroll reveal-delay-2 bg-white rounded-3xl border border-[#E8DFD5] p-6 sm:p-8 md:p-10 shadow-lg grid grid-cols-1 md:grid-cols-12 gap-8 items-center transition-all duration-500"
+          className="grid grid-cols-1 lg:grid-cols-12 border border-[#EAE6E1] bg-white transition-all duration-500"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* Bag Image with object-contain to never cut off handles/chains */}
-          <div className="md:col-span-5 relative aspect-square rounded-2xl overflow-hidden bg-[#FAF7F2] border border-[#E8DFD5] p-4 flex items-center justify-center group">
+          {/* Left Column: High-fashion Lifestyle Photo (Image 4) - Sharp corners */}
+          <div className="lg:col-span-6 relative aspect-square sm:aspect-4/3 lg:aspect-auto lg:min-h-[500px] overflow-hidden bg-[#FAF7F2] border-b lg:border-b-0 lg:border-r border-[#EAE6E1]">
             <img
-              key={current.primary_image}
-              src={current.primary_image}
-              alt={current.name}
-              className="w-full h-full object-contain drop-shadow-md transition-all duration-500 group-hover:scale-105"
+              src="/images/mira/13-scaled.webp"
+              alt="Sản phẩm nổi bật - Thúy Shop"
+              className="w-full h-full object-cover object-center"
               onError={(e) => {
-                (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
+                (e.target as HTMLImageElement).src = current.primary_image || "/images/products/tui-v3-1.jpg";
               }}
             />
-            {current.badge && (
-              <span className="absolute top-4 left-4 bg-[#633917] text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
-                {current.badge}
-              </span>
-            )}
           </div>
 
-          <div className="md:col-span-7 space-y-4">
-            <span className="text-xs font-bold text-[#8E5B32] uppercase tracking-wider">
-              {current.category} • {current.collection || "Signature Collection"}
-            </span>
-
-            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#3D230D]">
-              {current.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "")}
-            </h3>
-
-            <p className="text-sm text-[#6B5E57] leading-relaxed">
-              {current.short_description || current.description}
-            </p>
-
-            <div className="pt-2 flex items-baseline gap-3">
-              <span className="text-2xl font-bold text-[#633917]">
+          {/* Right Column: Soft light-gray container with bag packshot & controls (Image 4) */}
+          <div className="lg:col-span-6 relative bg-[#ECEAE5] p-6 sm:p-10 flex flex-col justify-between items-center text-center">
+            {/* Product Title at top in clean uppercase like Image 4 */}
+            <div className="w-full">
+              <h3
+                onClick={() => onOpenDetail(current)}
+                className="font-sans font-semibold text-xs sm:text-sm text-[#3D2B1F] uppercase tracking-wider line-clamp-2 hover:text-[#7A4B28] transition cursor-pointer"
+              >
+                {cleanName}
+              </h3>
+              <p className="mt-1 text-sm sm:text-base font-bold text-[#5A3825]">
                 {formatVND(current.price)}
-              </span>
-              {current.regular_price > current.price && (
-                <span className="text-sm text-[#A89F91] line-through">
-                  {formatVND(current.regular_price)}
-                </span>
-              )}
+              </p>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center gap-3">
+            {/* Center Packshot with Left/Right chevrons like Image 4 */}
+            <div className="relative w-full my-6 flex items-center justify-between">
+              {/* Left arrow */}
               <button
                 type="button"
-                onClick={() => onOpenDetail(current)}
-                className="px-6 py-3 rounded-xl bg-[#633917] hover:bg-[#502A0B] text-white font-bold text-xs uppercase tracking-wider shadow-md transition flex items-center gap-2 cursor-pointer"
+                onClick={handlePrev}
+                className="p-2 text-[#3D2B1F] hover:text-[#7A4B28] transition cursor-pointer z-10"
+                aria-label="Previous product"
               >
-                <Sparkles className="w-4 h-4 text-[#BE185D]" />
-                <span>Xem chi tiết & Tùy biến</span>
+                <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8" />
               </button>
 
+              {/* Handbag photo - object-contain, sharp corners */}
+              <div
+                onClick={() => onOpenDetail(current)}
+                className="relative w-48 sm:w-64 md:w-72 aspect-square flex items-center justify-center cursor-pointer group"
+              >
+                <img
+                  key={current.id}
+                  src={current.primary_image}
+                  alt={cleanName}
+                  className="w-full h-full object-contain drop-shadow-sm transition-transform duration-500 group-hover:scale-105"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
+                  }}
+                />
+              </div>
+
+              {/* Right arrow */}
               <button
                 type="button"
-                onClick={() =>
-                  addToCart({
-                    productId: current.id,
-                    name: current.name,
-                    price: current.price,
-                    image: current.primary_image,
-                    variant: "Tiêu chuẩn",
-                    customText: "",
-                    quantity: 1,
-                  })
-                }
-                className="px-5 py-3 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE8DE] border border-[#E8DFD5] text-[#3D230D] font-bold text-xs uppercase tracking-wider transition flex items-center gap-2 cursor-pointer"
+                onClick={handleNext}
+                className="p-2 text-[#3D2B1F] hover:text-[#7A4B28] transition cursor-pointer z-10"
+                aria-label="Next product"
               >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Thêm vào giỏ</span>
+                <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8" />
               </button>
+            </div>
+
+            {/* Bottom Controls & Dots like Image 4 */}
+            <div className="w-full flex flex-col items-center gap-4">
+              {/* Dots / Dash indicators */}
+              <div className="flex items-center gap-1.5">
+                {items.slice(0, 5).map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setCurrentIndex(idx)}
+                    className={`h-1.5 transition-all cursor-pointer ${
+                      currentIndex % 5 === idx ? "w-6 bg-[#4A3324]" : "w-1.5 bg-[#B8B0A8]"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => onOpenDetail(current)}
+                  className="px-5 py-2.5 bg-white border border-[#4A3324] text-[#4A3324] hover:bg-[#4A3324] hover:text-white font-sans text-xs uppercase tracking-wider font-medium transition flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>Xem chi tiết</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  className="px-5 py-2.5 bg-white border border-[#4A3324] text-[#4A3324] hover:bg-[#4A3324] hover:text-white font-sans text-xs uppercase tracking-wider font-medium transition flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  <span>Thêm giỏ</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleBuyNow}
+                  className="px-6 py-2.5 bg-[#4A3324] hover:bg-[#342419] text-white font-sans text-xs uppercase tracking-wider font-medium transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                >
+                  <Zap className="w-3.5 h-3.5" />
+                  <span>Mua ngay</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

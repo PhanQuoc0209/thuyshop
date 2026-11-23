@@ -57,25 +57,25 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
       />
 
       {/* Modal Container */}
-      <div className="relative bg-white rounded-3xl max-w-4xl w-full shadow-2xl overflow-hidden z-10 border border-[#E8DFD5] my-auto">
+      <div className="relative bg-white max-w-4xl w-full shadow-2xl overflow-hidden z-10 border border-[#EAE6E1] my-auto">
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#FAF7F2] hover:bg-[#EFE8DE] text-[#3D230D] flex items-center justify-center transition shadow-sm cursor-pointer"
+          className="absolute top-4 right-4 z-20 w-9 h-9 bg-white hover:bg-[#FAF7F2] text-[#3D2B1F] border border-[#EAE6E1] flex items-center justify-center transition cursor-pointer"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12 max-h-[90vh] overflow-y-auto">
-          {/* Left Media Column - object-contain with gentle background */}
-          <div className="md:col-span-6 p-6 bg-[#FAF7F2] flex flex-col justify-between border-r border-[#E8DFD5]">
-            {/* Main Image with Personalized Text Preview Overlay */}
-            <div className="relative aspect-square rounded-2xl overflow-hidden bg-white shadow-inner border border-[#E8DFD5] p-3 flex items-center justify-center">
+          {/* Left Media Column - NO rounded corners */}
+          <div className="md:col-span-6 p-6 bg-[#FAF8F5] flex flex-col justify-between border-r border-[#EAE6E1]">
+            {/* Main Image - sharp rectangular */}
+            <div className="relative aspect-square bg-white border border-[#EAE6E1] p-3 flex items-center justify-center">
               <img
                 src={images[selectedImage]}
                 alt={product.name}
-                className="w-full h-full object-contain drop-shadow-sm"
+                className="w-full h-full object-contain drop-shadow-2xs"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
                 }}
@@ -84,14 +84,14 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
 
             {/* Gallery Thumbnails */}
             {images.length > 1 && (
-              <div className="flex items-center gap-2.5 mt-4 overflow-x-auto pb-2">
+              <div className="flex items-center gap-2 mt-4 overflow-x-auto pb-2">
                 {images.map((img, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setSelectedImage(idx)}
-                    className={`relative w-16 h-16 rounded-xl overflow-hidden border-2 flex-shrink-0 transition cursor-pointer p-1 bg-white ${
-                      selectedImage === idx ? "border-[#633917] ring-2 ring-[#633917]/20" : "border-transparent opacity-70 hover:opacity-100"
+                    className={`relative w-14 h-14 border-2 flex-shrink-0 transition cursor-pointer p-1 bg-white ${
+                      selectedImage === idx ? "border-[#4A3324]" : "border-[#EAE6E1] opacity-70 hover:opacity-100"
                     }`}
                   >
                     <img src={img} alt="thumb" className="w-full h-full object-contain" />
@@ -101,13 +101,13 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
             )}
 
             {/* Trust badges */}
-            <div className="mt-4 pt-4 border-t border-[#E8DFD5] flex items-center justify-around text-[11px] text-[#6B5E57]">
+            <div className="mt-4 pt-4 border-t border-[#EAE6E1] flex items-center justify-around text-[11px] text-[#6B5E57]">
               <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#633917]" />
+                <ShieldCheck className="w-4 h-4 text-[#5A3825]" />
                 <span>Bảo hành khóa & hạt 12 tháng</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-[#633917]" />
+                <Truck className="w-4 h-4 text-[#5A3825]" />
                 <span>Đóng gói hộp quà cao cấp</span>
               </div>
             </div>
@@ -115,20 +115,20 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
 
           {/* Right Product Details & Customization Options */}
           <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
-            <div className="space-y-6">
+            <div className="space-y-5">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#8E5B32]">
                   {product.category}
                 </span>
-                <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#3D230D] mt-1">
+                <h2 className="text-lg sm:text-xl font-serif font-bold text-[#3D2B1F] mt-1">
                   {product.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "")}
                 </h2>
                 <div className="mt-2 flex items-baseline gap-3">
-                  <span className="text-2xl font-bold text-[#633917]">
+                  <span className="text-xl font-bold text-[#5A3825]">
                     {formatVND(product.price)}
                   </span>
                   {product.regular_price > product.price && (
-                    <span className="text-sm text-[#A89F91] line-through">
+                    <span className="text-xs text-[#A89F91] line-through">
                       {formatVND(product.regular_price)}
                     </span>
                   )}
@@ -137,32 +137,32 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
 
               {/* Variant Selector */}
               <div>
-                <label className="block text-xs font-bold text-[#3D230D] uppercase tracking-wider mb-2">
-                  Tùy chọn phiên bản: <span className="text-[#633917]">{selectedVariant}</span>
+                <label className="block text-xs font-bold text-[#3D2B1F] uppercase tracking-wider mb-2">
+                  Tùy chọn phiên bản: <span className="text-[#5A3825]">{selectedVariant}</span>
                 </label>
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   {DEFAULT_VARIANTS.map((v) => (
                     <button
                       key={v}
                       type="button"
                       onClick={() => setSelectedVariant(v)}
-                      className={`w-full px-3.5 py-2.5 text-xs rounded-xl border text-left font-medium transition flex items-center justify-between cursor-pointer ${
+                      className={`w-full px-3 py-2 text-xs border text-left font-medium transition flex items-center justify-between cursor-pointer ${
                         selectedVariant === v
-                          ? "border-[#633917] bg-[#633917]/5 text-[#633917] font-semibold"
-                          : "border-[#E8DFD5] text-[#55473F] hover:bg-[#FAF7F2]"
+                          ? "border-[#4A3324] bg-[#4A3324]/5 text-[#4A3324] font-semibold"
+                          : "border-[#EAE6E1] text-[#55473F] hover:bg-[#FAF7F2]"
                       }`}
                     >
                       <span>{v}</span>
-                      {selectedVariant === v && <Check className="w-3.5 h-3.5 text-[#633917]" />}
+                      {selectedVariant === v && <Check className="w-3.5 h-3.5 text-[#4A3324]" />}
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Note for Shop */}
-              <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E8DFD5] space-y-2">
-                <label className="flex items-center gap-1.5 text-xs font-bold text-[#3D230D] uppercase tracking-wider">
-                  <MessageSquare className="w-4 h-4 text-[#633917]" />
+              <div className="p-3.5 bg-[#FAF8F5] border border-[#EAE6E1] space-y-1.5">
+                <label className="flex items-center gap-1.5 text-xs font-bold text-[#3D2B1F] uppercase tracking-wider">
+                  <MessageSquare className="w-3.5 h-3.5 text-[#5A3825]" />
                   <span>Ghi chú cho shop</span>
                 </label>
                 <textarea
@@ -171,30 +171,30 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
                   value={customText}
                   onChange={(e) => setCustomText(e.target.value)}
                   placeholder="Ghi chú cho shop (VD: màu sắc ưu tiên, đóng gói quà tặng, hẹn giờ nhận hàng...)"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8DFD5] bg-white text-sm text-[#3D230D] focus:outline-none focus:ring-2 focus:ring-[#633917]/30 resize-none"
+                  className="w-full px-3 py-2 border border-[#EAE6E1] bg-white text-xs text-[#3D2B1F] focus:outline-none focus:border-[#4A3324] resize-none"
                 />
               </div>
 
               {/* Quantity */}
               <div className="flex items-center gap-4">
-                <span className="text-xs font-bold text-[#3D230D] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#3D2B1F] uppercase tracking-wider">
                   Số lượng:
                 </span>
-                <div className="flex items-center border border-[#E8DFD5] rounded-xl overflow-hidden bg-[#FAF7F2]">
+                <div className="flex items-center border border-[#EAE6E1] bg-white">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="w-9 h-9 flex items-center justify-center text-sm font-bold text-[#55473F] hover:bg-[#EFE8DE] cursor-pointer"
+                    className="w-8 h-8 flex items-center justify-center text-sm font-bold text-[#55473F] hover:bg-[#FAF7F2] cursor-pointer"
                   >
                     -
                   </button>
-                  <span className="w-10 text-center text-sm font-bold text-[#3D230D]">
+                  <span className="w-9 text-center text-xs font-bold text-[#3D2B1F]">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
-                    className="w-9 h-9 flex items-center justify-center text-sm font-bold text-[#55473F] hover:bg-[#EFE8DE] cursor-pointer"
+                    className="w-8 h-8 flex items-center justify-center text-sm font-bold text-[#55473F] hover:bg-[#FAF7F2] cursor-pointer"
                   >
                     +
                   </button>
@@ -203,7 +203,7 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
             </div>
 
             {/* Action Buttons & Shopee Chat */}
-            <div className="mt-8 pt-6 border-t border-[#E8DFD5] space-y-3">
+            <div className="mt-6 pt-5 border-t border-[#EAE6E1] space-y-2.5">
               <button
                 type="button"
                 onClick={() => {
@@ -215,26 +215,26 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
                   });
                   onClose();
                 }}
-                className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#FAF7F2] border-2 border-[#BE185D]/30 hover:border-[#BE185D] text-[#BE185D] font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                className="w-full py-2.5 px-4 bg-white hover:bg-[#FAF7F2] border border-[#8C6B56] text-[#8C6B56] font-medium text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
               >
-                <MessageSquare className="w-4 h-4 text-[#BE185D]" />
+                <MessageSquare className="w-3.5 h-3.5 text-[#8C6B56]" />
                 <span>Chat ngay với Shop về sản phẩm này</span>
               </button>
 
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={() => handleAddToCart(false)}
-                  className="flex-1 py-3.5 px-4 rounded-xl border-2 border-[#633917] text-[#633917] hover:bg-[#633917]/5 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="py-3 px-3 border border-[#4A3324] text-[#4A3324] hover:bg-[#FAF7F2] font-semibold text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <ShoppingBag className="w-4 h-4" />
-                  <span>Thêm vào giỏ</span>
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  <span>Thêm giỏ</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleAddToCart(true)}
-                  className="flex-1 py-3.5 px-4 rounded-xl bg-[#633917] hover:bg-[#502A0B] text-white font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  className="py-3 px-3 bg-[#4A3324] hover:bg-[#342419] text-white font-semibold text-xs uppercase tracking-wider transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <span>Đặt hàng ngay</span>
                 </button>

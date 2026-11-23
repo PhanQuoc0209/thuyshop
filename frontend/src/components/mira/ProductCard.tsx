@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { Product, formatVND } from "@/lib/api";
-import { Sparkles, ShoppingBag, ChevronLeft, ChevronRight } from "lucide-react";
+import { ShoppingBag, ChevronLeft, ChevronRight, Zap } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { useRouter } from "next/navigation";
 
 interface ProductCardProps {
   product: Product;
@@ -11,10 +12,12 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, onOpenDetail }: ProductCardProps) {
-  const { addToCart } = useCart();
+  const { addToCart, setIsCartOpen } = useCart();
+  const router = useRouter();
   const [activeImgIndex, setActiveImgIndex] = useState(0);
 
   const images = product.images && product.images.length > 0 ? product.images : [product.primary_image];
+  const secondImage = images.length > 1 ? images[1] : images[0];
 
   const handlePrevImg = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -26,108 +29,143 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
     setActiveImgIndex((prev) => (prev < images.length - 1 ? prev + 1 : 0));
   };
 
-  const handleQuickAdd = (e: React.MouseEvent) => {
+  const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
     addToCart({
       productId: product.id,
       name: product.name,
       price: product.price,
-      image: product.primary_image,
+      image: images[activeImgIndex] || product.primary_image,
       variant: "Tiêu chuẩn",
       customText: "",
       quantity: 1,
     });
+    setIsCartOpen(true);
   };
 
-  return (
-    <div className="reveal-on-scroll bg-white rounded-3xl border border-[#E8DFD5] shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
-      {/* Media Container - object-contain with gentle background so NO PART OF THE BAG IS CUT OR HIDDEN */}
-      <div className="relative aspect-square bg-[#FAF7F2] p-4 flex items-center justify-center overflow-hidden">
-        <img
-          src={images[activeImgIndex]}
-          alt={product.name}
-          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 cursor-pointer drop-shadow-sm"
-          onClick={() => onOpenDetail(product)}
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = "/images/products/tui-1.jpg";
-          }}
-        />
+  const handleBuyNow = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    addToCart({
+      productId: product.id,
+      name: product.name,
+      price: product.price,
+      image: images[activeImgIndex] || product.primary_image,
+      variant: "Tiêu chuẩn",
+      customText: "",
+      quantity: 1,
+    });
+    router.push("/checkout");
+  };
 
-        {/* Badges */}
-        <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5 z-10 pointer-events-none">
+  const cleanName = product.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "");
+
+  return (
+    <div className="reveal-on-scroll bg-white border border-[#EAE6E1] flex flex-col group transition-all duration-300 hover:shadow-md">
+      {/* Dual Visual Container matching Image 3: Left lifestyle / in-context shot + Right packshot with dots */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 border-b border-[#EAE6E1] bg-[#FAF8F5]">
+        {/* Left Visual: Lifestyle / Angle image with elegant script overlay (Image 3) - NO rounded corners */}
+        <div
+          onClick={() => onOpenDetail(product)}
+          className="relative aspect-square sm:aspect-auto sm:h-[290px] overflow-hidden bg-[#FAF7F2] border-b sm:border-b-0 sm:border-r border-[#EAE6E1] cursor-pointer group/left p-3 flex items-center justify-center"
+        >
+          <img
+            src={images[0]}
+            alt={cleanName}
+            className="w-full h-full object-contain transition-transform duration-700 group-hover/left:scale-105"
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
+            }}
+          />
+
+          {/* Chic branding watermark like Image 3 (e.g. "Vanity Case" / "Embroidery") */}
+          <div className="absolute top-3 left-3 z-10 pointer-events-none">
+            <span className="font-serif italic text-xs tracking-wider text-[#5A3825] font-medium drop-shadow-xs">
+              Thúy Shop
+            </span>
+          </div>
+
           {product.badge && (
-            <span className="px-3 py-1 text-[11px] font-bold text-white bg-[#633917] rounded-full uppercase tracking-wider shadow-sm">
-              {product.badge}
-            </span>
-          )}
-          {product.collection && (
-            <span className="px-2.5 py-0.5 text-[10px] font-semibold text-[#633917] bg-white/90 backdrop-blur-xs rounded-full border border-[#E8DFD5] shadow-xs">
-              {product.collection}
-            </span>
+            <div className="absolute bottom-3 left-3 z-10 pointer-events-none">
+              <span className="text-[10px] font-bold text-white bg-[#5A3825] px-2 py-0.5 tracking-wider uppercase">
+                {product.badge}
+              </span>
+            </div>
           )}
         </div>
 
-        {/* Carousel Navigation Arrows if multiple images */}
-        {images.length > 1 && (
-          <div className="absolute inset-y-0 inset-x-2 flex items-center justify-between pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
-            <button
-              type="button"
-              onClick={handlePrevImg}
-              className="pointer-events-auto w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#3D230D] shadow-md flex items-center justify-center transition cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNextImg}
-              className="pointer-events-auto w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#3D230D] shadow-md flex items-center justify-center transition cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        )}
+        {/* Right Visual: Product Packshot with carousel navigation & dots (Image 3) - NO rounded corners */}
+        <div
+          onClick={() => onOpenDetail(product)}
+          className="relative aspect-square sm:aspect-auto sm:h-[290px] overflow-hidden bg-white cursor-pointer group/right p-3 flex flex-col justify-between items-center"
+        >
+          <div className="relative w-full h-[240px] flex items-center justify-center">
+            <img
+              src={images[activeImgIndex] || secondImage}
+              alt={cleanName}
+              className="w-full h-full object-contain transition-transform duration-500 group-hover/right:scale-105"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
+              }}
+            />
 
-        {/* Bullet Pagination Indicators */}
-        {images.length > 1 && (
-          <div className="absolute bottom-3 inset-x-0 flex items-center justify-center gap-1.5 z-10">
-            {images.slice(0, 6).map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setActiveImgIndex(idx);
-                }}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  activeImgIndex === idx ? "w-5 bg-[#633917]" : "w-1.5 bg-[#D8CCC0]"
-                }`}
-              />
-            ))}
+            {/* Arrows on hover if multiple images */}
+            {images.length > 1 && (
+              <div className="absolute inset-x-1 inset-y-0 flex items-center justify-between opacity-0 group-hover/right:opacity-100 transition-opacity">
+                <button
+                  type="button"
+                  onClick={handlePrevImg}
+                  className="w-7 h-7 bg-white/90 hover:bg-white text-[#3D2B1F] shadow-sm flex items-center justify-center cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNextImg}
+                  className="w-7 h-7 bg-white/90 hover:bg-white text-[#3D2B1F] shadow-sm flex items-center justify-center cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
           </div>
-        )}
+
+          {/* Dots Indicator beneath product packshot like Image 3 */}
+          {images.length > 1 ? (
+            <div className="flex items-center gap-1.5 pb-2">
+              {images.slice(0, 5).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveImgIndex(idx);
+                  }}
+                  className={`h-1.5 transition-all cursor-pointer ${
+                    activeImgIndex === idx ? "w-4 bg-[#5A3825]" : "w-1.5 bg-[#D8CCC0]"
+                  }`}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="h-4" />
+          )}
+        </div>
       </div>
 
-      {/* Content Body */}
-      <div className="p-5 flex flex-col flex-1 justify-between bg-white border-t border-[#F4EFEA]">
+      {/* Info & Action Row matching Image 3 */}
+      <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 bg-white">
         <div>
-          <div className="text-xs text-[#8E5B32] font-semibold uppercase tracking-wider mb-1">
-            {product.category}
-          </div>
+          {/* Product Title in Uppercase */}
           <h3
             onClick={() => onOpenDetail(product)}
-            className="font-serif font-bold text-base text-[#3D230D] line-clamp-2 hover:text-[#633917] transition cursor-pointer"
+            className="font-sans font-semibold text-xs sm:text-sm text-[#3D2B1F] uppercase tracking-wide text-center line-clamp-2 hover:text-[#7A4B28] transition cursor-pointer"
           >
-            {product.name.replace(/^(Túi|Mẫu)\s+\d+\s*[–-]\s*/i, "")}
+            {cleanName}
           </h3>
-          <p className="mt-1.5 text-xs text-[#6B5E57] line-clamp-2 leading-relaxed">
-            {product.short_description}
-          </p>
-        </div>
 
-        {/* Price & Action Row */}
-        <div className="mt-4 pt-4 border-t border-[#E8DFD5] flex items-center justify-between">
-          <div className="flex flex-col">
-            <span className="text-lg font-bold text-[#633917]">
+          {/* Price */}
+          <div className="mt-2 flex items-center justify-center gap-2">
+            <span className="text-sm sm:text-base font-bold text-[#5A3825]">
               {formatVND(product.price)}
             </span>
             {product.regular_price > product.price && (
@@ -136,26 +174,27 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
               </span>
             )}
           </div>
+        </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onOpenDetail(product)}
-              className="px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#EFE8DE] border border-[#E8DFD5] text-[#3D230D] text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#BE185D]" />
-              <span>Xem mẫu</span>
-            </button>
+        {/* Action Buttons: "Thêm vào giỏ hàng" and "Mua ngay" like Image 3 */}
+        <div className="mt-4 pt-3 border-t border-[#F0ECE7] grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="py-2.5 px-2 border border-[#4A3324] text-[#4A3324] hover:bg-[#FAF7F2] font-sans text-[11px] uppercase tracking-wider font-medium transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" />
+            <span>Thêm giỏ</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={handleQuickAdd}
-              className="p-2.5 rounded-xl bg-[#633917] hover:bg-[#502A0B] text-white transition shadow-sm cursor-pointer"
-              title="Thêm vào giỏ"
-            >
-              <ShoppingBag className="w-4 h-4" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleBuyNow}
+            className="py-2.5 px-2 bg-[#4A3324] hover:bg-[#342419] text-white font-sans text-[11px] uppercase tracking-wider font-medium transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+          >
+            <Zap className="w-3.5 h-3.5" />
+            <span>Mua ngay</span>
+          </button>
         </div>
       </div>
     </div>
