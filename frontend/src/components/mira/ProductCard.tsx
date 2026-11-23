@@ -40,7 +40,7 @@ export default function ProductCard({ product, onOpenDetail }: ProductCardProps)
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-[#E8DFD5] shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
+    <div className="reveal-on-scroll bg-white rounded-3xl border border-[#E8DFD5] shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
       {/* Media Container - object-contain with gentle background so NO PART OF THE BAG IS CUT OR HIDDEN */}
       <div className="relative aspect-square bg-[#FAF7F2] p-4 flex items-center justify-center overflow-hidden">
         <img

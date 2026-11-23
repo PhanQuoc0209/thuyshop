@@ -53,21 +53,21 @@ export default function ProductsPage() {
     .sort((a, b) => {
       if (sortBy === "price-asc") return a.price - b.price;
       if (sortBy === "price-desc") return b.price - a.price;
-      return (b.is_featured ? 1 : 0) - (a.is_featured ? 1 : 0);
+      return a.id - b.id;
     });
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
       {/* Page Title */}
-      <div className="text-center max-w-2xl mx-auto mb-10">
+      <div className="reveal-on-scroll text-center max-w-2xl mx-auto mb-10">
         <span className="text-xs font-bold uppercase tracking-widest text-[#8E5B32] mb-1 block">
           Thúy Shop Luxury Collection
         </span>
         <h1 className="text-3xl sm:text-4xl font-serif font-bold text-[#3D230D]">
-          Danh mục sản phẩm (27+ mẫu túi) ೀ
+          Danh mục sản phẩm (29 mẫu túi) ೀ
         </h1>
         <p className="mt-2 text-sm text-[#6B5E57]">
-          Bộ sưu tập cốp dạ hội, túi hình quả trứng và túi xách da cao cấp với đầy đủ hình ảnh chi tiết.
+          Bộ sưu tập cốp dạ hội, túi hình quả trứng và túi xách da cao cấp sắp xếp theo đúng thứ tự (Mẫu 1 đến Mẫu 29).
         </p>
       </div>
 

@@ -8,7 +8,7 @@ export default function ShowcaseBanner() {
     <section className="py-16 md:py-24 bg-[#FAF7F2] border-b border-[#E8DFD5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="reveal-on-scroll text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFE8DE] text-[#633917] text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#BE185D]" />
             <span>Nghệ thuật chế tác kim hoàn & da thủ công</span>
@@ -24,14 +24,14 @@ export default function ShowcaseBanner() {
         {/* Asymmetrical Grid Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Large Showcase Image */}
-          <div className="lg:col-span-7">
+          <div className="reveal-on-scroll reveal-delay-1 lg:col-span-7">
             <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[16/11] bg-white p-4 flex items-center justify-center group">
               <img
-                src="/images/products/tui-31.jpg"
+                src="/images/products/tui-v3-67.jpg"
                 alt="Túi 22 Cốp ngọc trai vòm sóng bạc pha lê"
                 className="w-full h-full object-contain drop-shadow-md transition-transform duration-700 group-hover:scale-105"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/images/products/tui-26.jpg";
+                  (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
                 }}
               />
               <div className="absolute inset-x-4 bottom-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent rounded-2xl flex items-end p-6">

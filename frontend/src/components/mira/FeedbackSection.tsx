@@ -20,7 +20,7 @@ const FEEDBACKS: FeedbackItem[] = [
     location: "TP. Hồ Chí Minh",
     product: "Túi 1 – Clutch Đính Ngọc Trai",
     comment: "Nhận túi cầm trên tay choáng ngợp vì độ lấp lánh và tinh xảo của từng hạt ngọc. Đeo đi đám cưới bạn thân ai cũng hỏi mua ở đâu. Shop đóng hộp cực kỳ sang trọng!",
-    image: "/images/products/tui-1.jpg",
+    image: "/images/products/tui-v3-1.jpg",
     stars: 5,
   },
   {
@@ -29,25 +29,25 @@ const FEEDBACKS: FeedbackItem[] = [
     location: "Hà Nội",
     product: "Túi 8 – Cốp Hoa Đá Mạ Vàng",
     comment: "Túi nặng tay, khung mạ vàng 18K sáng bóng không một vết xước. Từng viên đá pha lê lấp lánh như kim cương thật. Xứng đáng từng đồng tiền bát gạo!",
-    image: "/images/products/tui-9.jpg",
+    image: "/images/products/tui-v3-25.jpg",
     stars: 5,
   },
   {
     id: 3,
     name: "Phương Thảo",
     location: "Đà Nẵng",
-    product: "Túi 10 – Hoa Hồng Voan 3D",
-    comment: "Các cánh hoa hồng voan xếp tầng cực bồng bềnh và mềm mại. Quai xách uốn hoa văn quý phái, đựng vừa son phấn và điện thoại. Rất ưng ý!",
-    image: "/images/products/tui-11.jpg",
+    product: "Túi 10 – Túi Ngọc Trai Xếp Tầng",
+    comment: "Túi ngọc trai xếp tầng cực kỳ lộng lẫy và độc đáo. Quai xách đính ngọc quý phái, đựng vừa son phấn và điện thoại. Rất ưng ý!",
+    image: "/images/products/tui-v3-29.jpg",
     stars: 5,
   },
   {
     id: 4,
     name: "Ngọc Mai",
     location: "Hải Phòng",
-    product: "Túi 25 – Da Thêu Hoa Sen",
+    product: "Túi 13 – Da Thêu Hoa Sen",
     comment: "Họa tiết hoa sen thêu thủ công sắc sảo đến từng đường kim mũi chỉ. Chất da thật sờ mịn mướt, form cứng cáp mang đi làm hay đi tiệc đều sang.",
-    image: "/images/products/tui-38.jpg",
+    image: "/images/products/tui-v3-38.jpg",
     stars: 5,
   },
 ];
@@ -56,7 +56,7 @@ export default function FeedbackSection() {
   return (
     <section className="py-16 md:py-24 bg-white border-b border-[#E8DFD5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="reveal-on-scroll text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#BE185D]/10 text-[#BE185D] text-xs font-semibold uppercase tracking-wider mb-3">
             <Heart className="w-3.5 h-3.5 fill-current" />
             <span>Đánh giá từ khách hàng</span>
@@ -70,7 +70,7 @@ export default function FeedbackSection() {
         </div>
 
         {/* Feedback Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="reveal-on-scroll reveal-delay-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {FEEDBACKS.map((fb) => (
             <div
               key={fb.id}

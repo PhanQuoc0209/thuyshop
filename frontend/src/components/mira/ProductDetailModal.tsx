@@ -75,7 +75,7 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
                 alt={product.name}
                 className="w-full h-full object-contain drop-shadow-sm"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/images/products/tui-1.jpg";
+                  (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
                 }}
               />
 

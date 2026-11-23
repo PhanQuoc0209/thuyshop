@@ -5,6 +5,7 @@ import { CartProvider } from "@/context/CartContext";
 import Navbar from "@/components/mira/Navbar";
 import Footer from "@/components/mira/Footer";
 import CartDrawer from "@/components/mira/CartDrawer";
+import ScrollObserver from "@/components/mira/ScrollObserver";
 
 const montserrat = Montserrat({
   subsets: ["latin", "vietnamese"],
@@ -37,6 +38,7 @@ export default function RootLayout({
     <html lang="vi" className={`${montserrat.variable} ${playfair.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans bg-[#FAF7F2] text-[#2C2420]">
         <CartProvider>
+          <ScrollObserver />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

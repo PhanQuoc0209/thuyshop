@@ -1,0 +1,327 @@
+[
+  {
+    "id": 1,
+    "name": "CLUTCH HOA HỒNG 3D ĐÍNH NGỌC TRAI KHUNG BẠC",
+    "price_raw": "3tr",
+    "images_str": "Ảnh 1, Ảnh 2",
+    "variants": [
+      "Ảnh 1 (Trắng - dây xích)",
+      "Ảnh 2 (Trắng - dây đeo cổ tay)"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "TÚI HÌNH QUẢ TRỨNG TRƠN QUAI HẠT TRÒN / NGỌC TRAI",
+    "price_raw": "2tr5",
+    "images_str": "Ảnh 3, Ảnh 4, Ảnh 5, Ảnh 6, Ảnh 7, Ảnh 8",
+    "variants": [
+      "Ảnh 3 (Vàng ánh kim)",
+      "Ảnh 4 (Bạc ánh kim)",
+      "Ảnh 5 (Trắng ngọc trai)",
+      "Ảnh 6 (Đen vân)",
+      "Ảnh 7 (Nâu vân gỗ)",
+      "Ảnh 8 (Hồng vân)"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "TÚI HỘP KHUNG KIM LOẠI ĐÍNH HOA ĐÁ & NGỌC TRAI UỐN LƯỢN",
+    "price_raw": "11tr7",
+    "images_str": "Ảnh 9, Ảnh 10",
+    "variants": [
+      "Ảnh 9 (Vàng gold)",
+      "Ảnh 10 (Bạc)"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "TÚI HỘP HOA VOAN 3D QUAI TRÒN KIM LOẠI",
+    "price_raw": "2tr3",
+    "images_str": "Ảnh 11, Ảnh 12, Ảnh 13, Ảnh 14, Ảnh 15, Ảnh 16",
+    "variants": [
+      "Ảnh 11 (Kem)",
+      "Ảnh 12 (Hồng nhạt)",
+      "Ảnh 13 (Đen)",
+      "Ảnh 14 (Trắng)",
+      "Ảnh 15 (Hồng đậm)",
+      "Ảnh 16 (Cam nhạt)"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "TÚI VỎ SÒ KIM LOẠI BẠC QUAI NGỌC TRAI",
+    "price_raw": "2tr",
+    "images_str": "Ảnh 17",
+    "variants": [
+      "Ảnh 17 (Bạc)"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "TÚI LÔNG XÙ ĐÍNH DÂY NGỌC TRAI / KHÓA DA",
+    "price_raw": "4tr1",
+    "images_str": "Ảnh 18, Ảnh 19, Ảnh 20, Ảnh 21",
+    "variants": [
+      "Ảnh 18 (Nâu - dây ngọc trai)",
+      "Ảnh 19 (Đen - dây ngọc trai)",
+      "Ảnh 20 (Hồng - dây ngọc trai)",
+      "Ảnh 21 (Nâu - khóa da)"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "CLUTCH ĐÍNH ĐÁ LƯỚI Ô VUÔNG DÂY XÍCH",
+    "price_raw": "6tr2",
+    "images_str": "Ảnh 22, Ảnh 23, Ảnh 24",
+    "variants": [
+      "Ảnh 22 (Đỏ)",
+      "Ảnh 23 (Bạc)",
+      "Ảnh 24 (Vàng champagne)"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "TÚI HỘP HOA KIM LOẠI ĐÍNH NGỌC TRAI (BẢN VÀNG / BẠC / ĐEN VIỀN VÀNG)",
+    "price_raw": "12tr4",
+    "images_str": "Ảnh 25, Ảnh 26, Ảnh 27",
+    "variants": [
+      "Ảnh 25 (Vàng gold - 3 hoa)",
+      "Ảnh 26 (Bạc - 3 hoa)",
+      "Ảnh 27 (Đen viền vàng)"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "CLUTCH VỎ SÒ XẾP LY SATIN",
+    "price_raw": "11tr8",
+    "images_str": "Ảnh 28",
+    "variants": [
+      "Ảnh 28 (Trắng kem)"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "TÚI NGỌC TRAI XẾP TẦNG VÒNG CUNG KHÓA NGỌC TRAI",
+    "price_raw": "4tr7",
+    "images_str": "Ảnh 29, Ảnh 30, Ảnh 31",
+    "variants": [
+      "Ảnh 29 (Trắng kem viền vàng)",
+      "Ảnh 30 (Đen trắng)",
+      "Ảnh 31 (Trắng bạc)"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "TÚI KIM TUYẾN TRƠN QUAI KIM LOẠI ĐÍNH ĐÁ",
+    "price_raw": "10tr6",
+    "images_str": "Ảnh 32, Ảnh 33, Ảnh 34, Ảnh 35",
+    "variants": [
+      "Ảnh 32 (Đen)",
+      "Ảnh 33 (Hồng)",
+      "Ảnh 34 (Vàng champagne)",
+      "Ảnh 35 (Bạc)"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "CLUTCH NHUNG CHỮ NHẬT ĐÍNH TRÂM ĐÁ GIỌT NƯỚC QUAI NGỌC TRAI",
+    "price_raw": "5tr",
+    "images_str": "Ảnh 36, Ảnh 37",
+    "variants": [
+      "Ảnh 36 (Đen)",
+      "Ảnh 37 (Đỏ đô)"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "TÚI XÁCH CÔNG SỞ THÊU HOA SEN KÈM CHARM LÁ",
+    "price_raw": "8tr8",
+    "images_str": "Ảnh 38, Ảnh 39, Ảnh 40",
+    "variants": [
+      "Ảnh 38 (Trắng kem)",
+      "Ảnh 39 (Đen)",
+      "Ảnh 40 (Đỏ đô)"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "TÚI XÁCH CÔNG SỞ DÁNG ĐỨNG PHỐI QUAI KIM LOẠI (BẢN DA ĐAN & KHÓA KÉO 2 BÊN)",
+    "price_raw": "6tr2",
+    "images_str": "Ảnh 41, Ảnh 42, Ảnh 43, Ảnh 44, Ảnh 45",
+    "variants": [
+      "Ảnh 41 (Nâu đậm - da đan chữ Tematoz)",
+      "Ảnh 42 (Nâu cà phê - khóa kéo 2 bên)",
+      "Ảnh 43 (Đen - khóa kéo 2 bên)",
+      "Ảnh 44 (Trắng kem - khóa kéo 2 bên)",
+      "Ảnh 45 (Nâu bò - khóa kéo 2 bên)"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "TÚI LỤA THẮT NƠ LỚN QUAI TRÒN KIM LOẠI",
+    "price_raw": "6tr9",
+    "images_str": "Ảnh 46, Ảnh 47, Ảnh 48, Ảnh 49",
+    "variants": [
+      "Ảnh 46 (Trắng)",
+      "Ảnh 47 (Bạc)",
+      "Ảnh 48 (Be)",
+      "Ảnh 49 (Đen)"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "TÚI XÁCH CÔNG SỞ PHỐI MÀU THẮT NƠ GẮN TRÂM",
+    "price_raw": "4tr2",
+    "images_str": "Ảnh 50, Ảnh 51, Ảnh 52, Ảnh 53, Ảnh 54",
+    "variants": [
+      "Ảnh 50 (Đen phối trắng)",
+      "Ảnh 51 (Kem phối đen)",
+      "Ảnh 52 (Nâu cam)",
+      "Ảnh 53 (Đỏ phối trắng)",
+      "Ảnh 54 (Xám phối trắng)"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "TÚI XÁCH CÔNG SỞ CHẦN TRÁM HERLY CÓ TÚI HỘP NHỎ",
+    "price_raw": "7tr3",
+    "images_str": "Ảnh 55, Ảnh 56, Ảnh 57",
+    "variants": [
+      "Ảnh 55 (Nâu đậm)",
+      "Ảnh 56 (Đen phối trắng)",
+      "Ảnh 57 (Đen tuyền)"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "CLUTCH CHỮ NHẬT ĐÍNH ĐÁ TIA MẶT TRỜI QUAI TRÒN",
+    "price_raw": "5tr6",
+    "images_str": "Ảnh 58, Ảnh 59, Ảnh 87, Ảnh 88, Ảnh 89",
+    "variants": [
+      "Ảnh 58 (Bạc - bản 1)",
+      "Ảnh 59 (Đen ánh bạc - bản 1)",
+      "Ảnh 87 (Vàng - bản 2)",
+      "Ảnh 88 (Đen bạc - bản 2)",
+      "Ảnh 89 (Bạc - bản 2)"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "CLUTCH NHUNG DÁNG BẦU ĐÍNH TRÂM ĐÁ GIỌT NƯỚC",
+    "price_raw": "14tr5",
+    "images_str": "Ảnh 60, Ảnh 61",
+    "variants": [
+      "Ảnh 60 (Xanh navy - quai ngọc trai)",
+      "Ảnh 61 (Đen - dây xích vàng)"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "TÚI VỎ SÒ ĐÍNH FULL NGỌC TRAI NHỤY HOA ĐÁ",
+    "price_raw": "8tr",
+    "images_str": "Ảnh 62, Ảnh 63",
+    "variants": [
+      "Ảnh 62 (Trắng ngọc trai)",
+      "Ảnh 63 (Đen ngọc trai)"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "TÚI NHUNG CHẤM BI ĐÍNH ĐÁ KHUNG ĐỒNG CỔ ĐIỂN",
+    "price_raw": "13tr5",
+    "images_str": "Ảnh 64, Ảnh 65, Ảnh 66",
+    "variants": [
+      "Ảnh 64 (Nâu sẫm)",
+      "Ảnh 65 (Hồng đất)",
+      "Ảnh 66 (Đỏ rượu vang)"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "TÚI HỘP HOA KIM LOẠI ĐÍNH ĐÁ LƯỢN SÓNG GÓC TÚI",
+    "price_raw": "18tr1",
+    "images_str": "Ảnh 67, Ảnh 68, Ảnh 69",
+    "variants": [
+      "Ảnh 67 (Bạc)",
+      "Ảnh 68 (Vàng gold)",
+      "Ảnh 69 (Đen viền vàng)"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "CLUTCH BẦU DỤC ĐÍNH ĐÁ HÌNH CHIM CÔNG XÒE ĐUÔI",
+    "price_raw": "16tr4",
+    "images_str": "Ảnh 70, Ảnh 71",
+    "variants": [
+      "Ảnh 70 (Xanh lục bảo)",
+      "Ảnh 71 (Vàng đa sắc)"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "TÚI CÓI ĐAN PHỐI DA QUAI TRÒN KIM LOẠI TUA RUA",
+    "price_raw": "10tr9",
+    "images_str": "Ảnh 72, Ảnh 73",
+    "variants": [
+      "Ảnh 72 (Trắng kem)",
+      "Ảnh 73 (Be vàng)"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "TÚI XÁCH CÔNG SỞ GHÉP MẢNG VÂN DA CÁ SẤU ÁNH KIM",
+    "price_raw": "8tr5",
+    "images_str": "Ảnh 74, Ảnh 75, Ảnh 76, Ảnh 77, Ảnh 78",
+    "variants": [
+      "Ảnh 74 (Xám)",
+      "Ảnh 75 (Đen)",
+      "Ảnh 76 (Đỏ)",
+      "Ảnh 77 (Kem hồng)",
+      "Ảnh 78 (Trắng)"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "TÚI XÁCH CÔNG SỞ VÂN DA TRĂN ĐÍNH NƠ REN NGỌC TRAI",
+    "price_raw": "8tr8",
+    "images_str": "Ảnh 79, Ảnh 80, Ảnh 81, Ảnh 82",
+    "variants": [
+      "Ảnh 79 (Đen trắng)",
+      "Ảnh 80 (Trắng đen)",
+      "Ảnh 81 (Kem nâu)",
+      "Ảnh 82 (Nâu đậm)"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "CLUTCH SATIN ĐÍNH 3 HOA HỒNG 3D QUAI KIM LOẠI UỐN",
+    "price_raw": "Chưa có giá",
+    "images_str": "Ảnh 83, Ảnh 84, Ảnh 85, Ảnh 86",
+    "variants": [
+      "Ảnh 83 (Hồng - 3 hoa)",
+      "Ảnh 84 (Trắng - 3 hoa)",
+      "Ảnh 85 (Kem - 3 hoa)",
+      "Ảnh 86 (Xám bạc - 3 hoa)"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "CLUTCH KIM TUYẾN XẾP LY QUAI OVAL",
+    "price_raw": "Chưa có giá",
+    "images_str": "Ảnh 90, Ảnh 91, Ảnh 92",
+    "variants": [
+      "Ảnh 90 (Đen - xếp ly quai oval)",
+      "Ảnh 91 (Bạc - xếp ly quai oval)",
+      "Ảnh 92 (Vàng hồng - xếp ly quai oval)"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "CLUTCH TRÒN ĐÍNH ĐÁ QUAI TRÒN KIM LOẠI VÀNG HỒNG",
+    "price_raw": "10tr1",
+    "images_str": "Ảnh 93",
+    "variants": [
+      "Ảnh 93 (Vàng hồng - tròn đính đá)"
+    ]
+  }
+]

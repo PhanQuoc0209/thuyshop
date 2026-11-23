@@ -116,13 +116,13 @@ export default function ProductDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         {/* Gallery */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="relative aspect-square rounded-3xl overflow-hidden bg-white border border-[#E8DFD5] shadow-sm">
+          <div className="relative aspect-square rounded-3xl overflow-hidden bg-[#FAF7F2] border border-[#E8DFD5] shadow-sm p-4 flex items-center justify-center">
             <img
               src={images[selectedImage]}
               alt={product.name}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain drop-shadow-sm"
               onError={(e) => {
-                (e.target as HTMLImageElement).src = "/images/mira/prod-mira-ig1.png";
+                (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
               }}
             />
 

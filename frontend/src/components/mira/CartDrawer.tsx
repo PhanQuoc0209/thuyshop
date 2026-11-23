@@ -96,7 +96,7 @@ export default function CartDrawer() {
                     alt={item.name}
                     className="w-20 h-20 rounded-xl object-cover border border-[#E8DFD5] flex-shrink-0"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = "/images/mira/prod-mira-ig1.png";
+                      (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
                     }}
                   />
 

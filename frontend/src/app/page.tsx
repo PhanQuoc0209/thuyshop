@@ -39,10 +39,12 @@ export default function HomePage() {
     loadData();
   }, []);
 
+  const sortedProducts = [...products].sort((a, b) => a.id - b.id);
+
   const filteredProducts =
     activeCategory === "all"
-      ? products
-      : products.filter(
+      ? sortedProducts
+      : sortedProducts.filter(
           (p) => p.category_slug === activeCategory || p.category.toLowerCase().includes(activeCategory)
         );
 
@@ -55,19 +57,19 @@ export default function HomePage() {
       <section id="to-product" className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Header & Subtitle */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EFE8DE] text-[#633917] text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="reveal-on-scroll inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EFE8DE] text-[#633917] text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#BE185D]" />
             <span>Bộ Sưu Tập Túi Xách & Cốp Dạ Hội</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#3D230D]">
-            Khám phá 27+ Mẫu Túi Cao Cấp & Độc Bản ೀ
+          <h2 className="reveal-on-scroll reveal-delay-1 text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#3D230D]">
+            Khám phá 29 Mẫu Túi Cao Cấp & Độc Bản ೀ
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#6B5E57]">
-            Tất cả sản phẩm đều được chế tác thủ công với độ hoàn thiện tinh xảo, chụp ảnh sắc nét 100% không che khuất bất kỳ chi tiết quai, xích hay hạt đính.
+          <p className="reveal-on-scroll reveal-delay-2 mt-2 text-sm sm:text-base text-[#6B5E57]">
+            Tất cả sản phẩm đều được sắp xếp theo đúng thứ tự (Mẫu 1 đến Mẫu 29), chế tác thủ công tinh xảo, chụp ảnh sắc nét 100% không che khuất bất kỳ chi tiết quai xách, dây xích hay khóa kim loại.
           </p>
 
           {/* Category Filter Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+          <div className="reveal-on-scroll reveal-delay-3 flex flex-wrap items-center justify-center gap-2 mt-8">
             {CATEGORIES.map((cat) => {
               const isActive = activeCategory === cat.slug;
               return (
@@ -127,7 +129,7 @@ export default function HomePage() {
 
       {/* Spotlight Feature Slider */}
       <SpotlightSlider
-        products={products}
+        products={sortedProducts}
         onOpenDetail={(p) => setSelectedProduct(p)}
       />
 

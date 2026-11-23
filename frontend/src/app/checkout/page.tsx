@@ -411,7 +411,7 @@ export default function CheckoutPage() {
                     alt={item.name}
                     className="w-16 h-16 rounded-xl object-cover border border-[#E8DFD5] flex-shrink-0"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = "/images/mira/prod-mira-ig1.png";
+                      (e.target as HTMLImageElement).src = "/images/products/tui-v3-1.jpg";
                     }}
                   />
                   <div className="flex-1 min-w-0">

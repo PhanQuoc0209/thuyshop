@@ -39,7 +39,7 @@ app.get('/api/products', (req, res) => {
       sql += ' AND (name LIKE ? OR description LIKE ?)';
       params.push(`%${search}%`, `%${search}%`);
     }
-    sql += ' ORDER BY is_featured DESC, id DESC';
+    sql += ' ORDER BY id ASC';
 
     const products = db.prepare(sql).all(...params).map(p => ({
       ...p,
