@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-brand-brown: #633917;
+  --color-brand-dark: #3D230D;
+  --color-brand-light: #8E5B32;
+  --color-brand-cream: #FAF7F2;
+  --color-brand-warm: #F4EFEA;
+  --color-brand-border: #E8DFD5;
+  --color-brand-pink: #FDF2F4;
+  --color-brand-rose: #BE185D;
+}
+
+:root {
+  --background: #FAF7F2;
+  --foreground: #2C2420;
+  --card: #FFFFFF;
+  --card-foreground: #2C2420;
+  --primary: #633917;
+  --primary-foreground: #FFFFFF;
+  --muted: #F4EFEA;
+  --muted-foreground: #6B5E57;
+  --border: #E8DFD5;
+  --radius: 0.5rem;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8CCC0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #633917;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
